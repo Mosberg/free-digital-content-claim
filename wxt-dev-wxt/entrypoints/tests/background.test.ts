@@ -21,6 +21,7 @@ import { NetworkError, StoreChangedError, StoreRefusedError } from '../utils/net
 import { LUNA_REGION_CHECKED_AT_KEY, PRIME_REGIONAL_HOST_KEY } from '../utils/primeGamingApi';
 import { WHATS_NEW_SEEN_KEY, WHATS_NEW_VERSION } from '../utils/whatsNew';
 import { readActivityLog } from '../utils/activityLog';
+import { CLAIM_FAILURE_HISTORY_KEY } from '../utils/claimHistory';
 import { storage } from '#imports';
 import { t } from '../utils/i18n';
 import { LAST_CHECK_AT_KEY } from '../utils/newGames';
@@ -10722,6 +10723,7 @@ describe('a claim tab whose page was left', () => {
   });
 
   it('records the claim unfinished, with the page the tab landed on, anywhere else', async () => {
+    await setStorageItem('epicGames', [{ title: 'Page left game', platform: Platforms.Epic, link: GAME, img: '' }]);
     const { leave, remove } = leftTab(['https://store.epicgames.com/en-US/?redirected=1']);
 
     await leave();
@@ -10731,6 +10733,8 @@ describe('a claim tab whose page was left', () => {
       detailKey: 'healthEpicCheckoutUnfinished',
       detail: `${NOTE}; landed on store.epicgames.com/en-US/`,
     });
+    expect(await getStorageItem<{ title: string; status: string; failureReason?: string }[]>(CLAIM_FAILURE_HISTORY_KEY))
+      .toEqual([expect.objectContaining({ title: 'Page left game', status: 'error', failureReason: 'unfinished' })]);
     expect(await getStorageItem('epicLoggedIn')).toBe(true);
     expect(remove).not.toHaveBeenCalled();
   });
@@ -11256,6 +11260,9 @@ describe('Fab claims', () => {
     expect((await claimHealth())?.lastError).toMatchObject({ problem: 'changed', detail: 'listing 404' });
     expect(fakeBrowser.action.setBadgeText).toHaveBeenCalledWith({ text: '!' });
     expect(await claimLines()).toEqual(linesFor('failed (listing 404)'));
+    const failures = await getStorageItem<{ title: string; status: string; failureReason?: string }[]>(CLAIM_FAILURE_HISTORY_KEY);
+    expect(failures?.map(({ title }) => title).sort()).toEqual(listings.map(({ title }) => title).sort());
+    expect(failures?.every(({ status, failureReason }) => status === 'error' && failureReason === 'changed')).toBe(true);
   });
 
   it('closes the tab, stamps attempts and shows no warning when the tab is closed mid-claim', async () => {

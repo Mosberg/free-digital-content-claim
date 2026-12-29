@@ -6,6 +6,8 @@ A browser extension that automatically checks stores on a schedule and claims fr
 
 **Created and maintained by [Mosberg](https://github.com/Mosberg).** Free games, claimed on your schedule. See the [brand guidelines](docs/brand-guidelines.md).
 
+The extension and its integrated features are free to use and have no paid runtime dependencies. Individual stores may still require an account or membership.
+
 [Chrome Web Store](https://chromewebstore.google.com/detail/free-game-claimer-for-ste/mndghaafpgiinfecbbbcppppiblmjepk?utm_source=free-digital-content-claimer-readme) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/free-game-claime-steam-epic/?utm_source=free-digital-content-claimer-readme) · [Browse Free Digital Content](https://mosberg.github.io/free-digital-content/)
 
 > **Mobile support:** Works on **Android** via Firefox for Android (v4.2.0+, install from the Firefox Add-ons link above). Chrome on Android and iOS are not supported.
@@ -41,7 +43,7 @@ game keys, development assets, audio, UI resources, software, and open-source re
 
 Future integrations are grouped into two modes:
 
-- **Discovery:** Additional read-only links for Humble, Fanatical, SteamDB, gg.deals, IsThereAnyDeal,
+- **Discovery:** Additional read-only links for Humble, SteamDB, gg.deals, IsThereAnyDeal,
   asset libraries, and public software/resource catalogs.
 - **Opt-in automation:** Provider-specific flows only after sign-in, host access, free-only gating, offline
   fixtures, canaries, and live verification are available.

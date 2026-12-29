@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
-import { canRetryClaim, checkTimesLabel, claimedDateLabel, firstClaimLabel, lastCheckLabel, loginDisplay, claimedCountLabel, gameDateLabel, healthHelp, healthTooltip, manualRunLabel, pendingReasonText, platformLabel, epicWaitLabel, runStatusLabel, skipLabel } from './popupText';
+import { canRetryClaim, checkTimesLabel, claimedDateLabel, firstClaimLabel, lastCheckLabel, loginDisplay, claimedCountLabel, gameDateLabel, freeGamePlatformLabel, healthHelp, healthTooltip, manualRunLabel, pendingReasonText, platformLabel, epicWaitLabel, runStatusLabel, skipLabel } from './popupText';
 import { HealthDetailKey, HealthError } from './health';
 import { PendingReasonKey, PendingRedemption } from './pendingRedemptions';
 import { Platforms } from '../enums/platforms';
@@ -52,6 +52,18 @@ describe('platformLabel', () => {
 
   it('names the store a Prime Gaming offer goes to', () => {
     expect(platformLabel(game({ platform: Platforms.PrimeGaming, store: 'GOG' }))).toBe('Prime → GOG');
+  });
+});
+
+describe('freeGamePlatformLabel', () => {
+  it('distinguishes Epic desktop, Android, and EU-only iOS offers', () => {
+    expect(freeGamePlatformLabel(game())).toBe('Epic · Desktop games');
+    expect(freeGamePlatformLabel(game({ mobilePlatform: 'android' }))).toBe('Epic · Android games');
+    expect(freeGamePlatformLabel(game({ mobilePlatform: 'ios' }))).toBe('Epic · iOS games (EU only)');
+  });
+
+  it('leaves other stores using their existing labels', () => {
+    expect(freeGamePlatformLabel(game({ platform: Platforms.Steam }))).toBe('Steam');
   });
 });
 

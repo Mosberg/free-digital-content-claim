@@ -183,6 +183,22 @@
     "message": "Fonti",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "Stato",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "Ultimo controllo riuscito",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "Non ancora controllato",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "È necessario l'accesso al sito",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "Cerca giochi e risorse",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -578,6 +594,9 @@
   },
   "epicIos": {
     "message": "Giochi iOS (solo UE)"
+  },
+  "epicDesktop": {
+    "message": "Giochi per desktop"
   },
   "fabAssets": {
     "message": "Asset di Fab"

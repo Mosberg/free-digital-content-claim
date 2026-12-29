@@ -201,6 +201,22 @@
     "message": "Zdroje",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "Stav",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "Posledná úspešná kontrola",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "Zatiaľ neskontrolované",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "Je potrebné povoliť prístup k stránke",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "Hľadať hry a zdroje",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -604,6 +620,9 @@
   },
   "epicIos": {
     "message": "Hry pre iOS (len EÚ)"
+  },
+  "epicDesktop": {
+    "message": "Hry pre počítače"
   },
   "fabAssets": {
     "message": "Assety z Fab"

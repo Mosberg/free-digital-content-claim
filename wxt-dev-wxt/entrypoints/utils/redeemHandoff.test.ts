@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
 import { getStorageItem, setStorageItem } from '@/entrypoints/hooks/useStorage.ts';
 import { GOG_REDEEM_URL } from '@/entrypoints/utils/gogGiveaway.ts';
-import { readRedeemCode, startRedeem } from '@/entrypoints/utils/redeemHandoff.ts';
-import { PENDING_REDEMPTIONS_STORAGE_KEY, removePendingRedemption } from '@/entrypoints/utils/pendingRedemptions.ts';
+import { readRedeemCode, REDEEM_HANDOFF_TTL_MS, startRedeem } from '@/entrypoints/utils/redeemHandoff.ts';
+import { PENDING_REDEMPTIONS_STORAGE_KEY, removePendingRedemption, type PendingRedemption } from '@/entrypoints/utils/pendingRedemptions.ts';
 
 const start = async (code: string, title = 'DOOM + DOOM II') => (await startRedeem('GOG', GOG_REDEEM_URL, code, title)) ?? '';
 
@@ -28,6 +28,27 @@ describe('startRedeem and readRedeemCode', () => {
     expect(await getStorageItem(PENDING_REDEMPTIONS_STORAGE_KEY)).toMatchObject([{ code: 'ABC123', platform: 'GOG', redeemUrl: url }]);
 
     await removePendingRedemption('ABC123');
+    expect(await readRedeemCode('GOG', url)).toBeNull();
+  });
+
+  it('expires the redeem link without discarding the pending code', async () => {
+    const url = await start('ABC123');
+    const pending = await getStorageItem<PendingRedemption[]>(PENDING_REDEMPTIONS_STORAGE_KEY);
+    await setStorageItem(PENDING_REDEMPTIONS_STORAGE_KEY, pending?.map((entry) => ({
+      ...entry,
+      addedAt: new Date(Date.now() - REDEEM_HANDOFF_TTL_MS - 1).toISOString(),
+    })));
+
+    expect(await readRedeemCode('GOG', url)).toBeNull();
+    const retained = await getStorageItem<PendingRedemption[]>(PENDING_REDEMPTIONS_STORAGE_KEY);
+    expect(retained?.[0].code).toBe('ABC123');
+  });
+
+  it.each(['not-a-date', new Date(Date.now() + 60_000).toISOString()])('rejects invalid or future handoff times (%s)', async (addedAt) => {
+    const url = await start('ABC123');
+    const pending = await getStorageItem<PendingRedemption[]>(PENDING_REDEMPTIONS_STORAGE_KEY);
+    await setStorageItem(PENDING_REDEMPTIONS_STORAGE_KEY, pending?.map((entry) => ({ ...entry, addedAt })));
+
     expect(await readRedeemCode('GOG', url)).toBeNull();
   });
 
@@ -56,7 +77,7 @@ describe('startRedeem and readRedeemCode', () => {
 
   it('still opens an entry saved until 4.4.1, whose link carries the code', async () => {
     const redeemUrl = `${GOG_REDEEM_URL}?extCode=ABC123&extTitle=Other`;
-    await setStorageItem(PENDING_REDEMPTIONS_STORAGE_KEY, [{ code: 'ABC123', platform: 'GOG', title: 'DOOM', redeemUrl, addedAt: '2026-12-01T00:00:00.000Z' }]);
+    await setStorageItem(PENDING_REDEMPTIONS_STORAGE_KEY, [{ code: 'ABC123', platform: 'GOG', title: 'DOOM', redeemUrl, addedAt: new Date().toISOString() }]);
 
     expect(await readRedeemCode('GOG', redeemUrl)).toEqual({ code: 'ABC123', title: 'DOOM' });
   });

@@ -76,6 +76,16 @@ export function platformLabel(game: Pick<FreeGame, "platform" | "store">): strin
     return game.store ? `${platform} → ${shortStoreName(game.store)}` : platform;
 }
 
+export function freeGamePlatformLabel(game: FreeGame): string {
+    if (game.platform !== Platforms.Epic) return platformLabel(game);
+    const offerPlatform = game.mobilePlatform === "android"
+        ? t("epicAndroid")
+        : game.mobilePlatform === "ios"
+            ? t("epicIos")
+            : t("epicDesktop");
+    return `${shortStoreName(game.platform)} · ${offerPlatform}`;
+}
+
 function shortDate(date: Date, now: Date, locale: string): string {
     const isOtherYear = date.getFullYear() !== now.getFullYear();
     return date.toLocaleDateString(locale, {

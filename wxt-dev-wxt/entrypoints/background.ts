@@ -3,7 +3,7 @@ import {MessageRequest} from "@/entrypoints/types/messageRequest.ts";
 import {getStorageItem, getStorageItems, setStorageItem, setStorageItems} from "@/entrypoints/hooks/useStorage.ts";
 import {CLAIMED_VISIBLE_PLATFORMS_KEY, VISIBLE_PLATFORMS_KEY, withStoreShown} from "@/entrypoints/utils/platformFilter.ts";
 import {updateStorageItem} from "@/entrypoints/utils/storageQueue.ts";
-import {addListedClaims, readListedGames, recordConfirmedClaim, startClaimHistory} from "@/entrypoints/utils/confirmedClaims.ts";
+import {addListedClaims, readListedGames, recordClaimFailure, recordConfirmedClaim, startClaimHistory} from "@/entrypoints/utils/confirmedClaims.ts";
 import {CLAIM_HISTORY_KEY, parseClaimConfirmed} from "@/entrypoints/utils/claimHistory.ts";
 import {dropPendingRedemption, PENDING_REDEMPTIONS_STORAGE_KEY, readPendingRedemption, savePendingRedemption} from "@/entrypoints/utils/pendingRedemptions.ts";
 import {isStoreListingLink} from "@/entrypoints/utils/storeLinks.ts";
@@ -2154,6 +2154,7 @@ export const background = {
   async recordClaimProblem(platform: Platforms, problem: HealthProblem, detailKey: HealthDetailKey | undefined,
                            note: string | undefined, url: string | undefined) {
     const health = await recordHealthError(platform, problem, detailKey ? { key: detailKey, note } : (note ?? ""), new Date(), "claim", claimGameKey(platform, url));
+    await recordClaimFailure({platform}, url, problem).catch((error: unknown) => logError("claimFailureHistory", error));
     await logActivity(`${platform} claim ${pageAddress(url)}: ${problem}${detailKey ? ` ${detailKey}` : ""}${note ? ` (${note})` : ""}`);
     // At once, over the run's "…": a claim that needs the user shouldn't wait
     // for the run to end. Only what the popup shows.
@@ -3135,6 +3136,11 @@ export const background = {
     for (const result of run.results) {
       if (result.outcome === "claimed") await recordConfirmedClaim({ platform: Platforms.Fab, title: result.title }, result.link, now);
       await logActivity(`${Platforms.Fab} claim ${pageAddress(result.link)}: ${describeFabResult(result)}`);
+      if (result.outcome !== "claimed" && result.outcome !== "owned" && result.outcome !== "signed-out") {
+        const failureReason = result.outcome === "failed" ? "changed" : result.outcome;
+        await recordClaimFailure({platform: Platforms.Fab, title: result.title}, result.link, failureReason, now)
+          .catch((error: unknown) => logError("claimFailureHistory", error, now));
+      }
     }
     if (run.results.some((result) => result.outcome === "signed-out")) {
       // Every attempt goes: nothing could be claimed signed out, so the first run after signing in claims them all.

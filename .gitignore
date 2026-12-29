@@ -1,1 +1,20 @@
 /website
+
+# Dependencies and generated build output
+**/node_modules/
+**/.wxt/
+**/dist/
+**/coverage/
+**/.vite/
+**/.cache/
+**/playwright-report/
+**/test-results/
+
+# Local environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Operating-system files
+**/.DS_Store
+**/Thumbs.db

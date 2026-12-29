@@ -3,17 +3,25 @@ import {FreeGame} from "@/entrypoints/types/freeGame.ts";
 
 // The Claimed tab's list (#148): every claim a tab confirmed, newest first. Background-only writes.
 export const CLAIM_HISTORY_KEY = "claimHistory";
+export const CLAIM_FAILURE_HISTORY_KEY = "claimFailureHistory";
 // Around 200 bytes an entry, so the cap stays far under storage.local's quota.
 export const CLAIM_HISTORY_LIMIT = 2000;
+
+export type ClaimMethod = "extension" | "unknown";
+export type ClaimStatus = "success" | "error";
 
 export interface ClaimRecord {
     title: string;
     platform: Platforms;
+    source: Platforms;
     // Prime Gaming only: the store the game went to.
     store?: string;
     link?: string;
     img?: string;
     claimedAt: string;
+    claimMethod: ClaimMethod;
+    status: ClaimStatus;
+    failureReason?: string;
 }
 
 // What a tab sends with "claimConfirmed". A title is needed only where the address can't name the
@@ -82,11 +90,26 @@ export function claimRecord(claim: ClaimConfirmed, game: FreeGame | null, now: D
     return {
         title,
         platform: claim.platform,
+        source: claim.platform,
         ...(store ? {store} : {}),
         ...(game?.link ? {link: game.link} : {}),
         ...(game?.img ? {img: game.img} : {}),
         claimedAt: now.toISOString(),
+        claimMethod: "extension",
+        status: "success",
     };
+}
+
+export function claimFailureRecord(
+    claim: ClaimConfirmed,
+    game: FreeGame | null,
+    failureReason: string,
+    now: Date,
+): ClaimRecord | null {
+    const record = claimRecord(claim, game, now);
+    if (!record) return null;
+    const reason = text(failureReason);
+    return { ...record, status: "error", ...(reason ? {failureReason: reason} : {}) };
 }
 
 function recordKey(record: ClaimRecord): string {
@@ -102,15 +125,46 @@ export function addClaimRecord(history: readonly ClaimRecord[], record: ClaimRec
     return [record, ...history].slice(0, CLAIM_HISTORY_LIMIT);
 }
 
-function isClaimRecord(value: unknown): value is ClaimRecord {
+function isClaimRecord(value: unknown): value is Record<string, unknown> {
     if (typeof value !== "object" || value === null) return false;
     const raw = value as Record<string, unknown>;
     return typeof raw.title === "string" && isPlatform(raw.platform) && typeof raw.claimedAt === "string"
         && !Number.isNaN(Date.parse(raw.claimedAt));
 }
 
+function normalizeClaimRecord(value: unknown): ClaimRecord | null {
+    if (!isClaimRecord(value)) return null;
+    const raw = value;
+    const status: ClaimStatus = raw.status === "error" ? "error" : "success";
+    const failureReason = text(raw.failureReason);
+    return {
+        title: raw.title as string,
+        platform: raw.platform as Platforms,
+        source: isPlatform(raw.source) ? raw.source : raw.platform as Platforms,
+        ...(text(raw.store) ? {store: text(raw.store)} : {}),
+        ...(typeof raw.link === "string" ? {link: raw.link} : {}),
+        ...(typeof raw.img === "string" ? {img: raw.img} : {}),
+        claimedAt: raw.claimedAt as string,
+        claimMethod: raw.claimMethod === "extension" ? "extension" : "unknown",
+        status,
+        ...(status === "error" && failureReason ? {failureReason} : {}),
+    };
+}
+
 export function readClaimHistory(stored: unknown): ClaimRecord[] {
-    return Array.isArray(stored) ? stored.filter(isClaimRecord) : [];
+    return Array.isArray(stored)
+        ? stored.map(normalizeClaimRecord).filter((record): record is ClaimRecord => record?.status === "success")
+        : [];
+}
+
+export function readClaimFailures(stored: unknown): ClaimRecord[] {
+    return Array.isArray(stored)
+        ? stored.map(normalizeClaimRecord).filter((record): record is ClaimRecord => record?.status === "error")
+        : [];
+}
+
+export function addClaimFailureRecord(history: readonly ClaimRecord[], record: ClaimRecord): ClaimRecord[] {
+    return record.status === "error" ? [record, ...history].slice(0, CLAIM_HISTORY_LIMIT) : history as ClaimRecord[];
 }
 
 // Seeded on the update to 4.3 from what the lists mark claimed; older claims are only in the
@@ -118,7 +172,10 @@ export function readClaimHistory(stored: unknown): ClaimRecord[] {
 export function seedClaimHistory(listed: readonly FreeGame[], now: Date): ClaimRecord[] {
     return listed
         .filter((game) => game.claimed === true)
-        .map((game) => claimRecord({platform: game.platform}, game, now))
+        .map((game): ClaimRecord | null => {
+            const record = claimRecord({platform: game.platform}, game, now);
+            return record ? {...record, claimMethod: "unknown" as const} : null;
+        })
         .filter((record): record is ClaimRecord => record !== null)
         .reduceRight<ClaimRecord[]>((history, record) => addClaimRecord(history, record), []);
 }
@@ -153,11 +210,19 @@ function csvCell(value: string): string {
     return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
-export function claimHistoryCsv(history: readonly ClaimRecord[]): string {
-    const rows = history.map((record) => [
-        record.claimedAt.slice(0, 10), record.platform, record.store ?? "", record.title, record.link ?? "",
+export function claimHistoryCsv(history: readonly ClaimRecord[], failures: readonly ClaimRecord[] = []): string {
+    const events = [...history, ...failures].sort((a, b) => Date.parse(b.claimedAt) - Date.parse(a.claimedAt));
+    const rows = events.map((record) => [
+        record.claimedAt.slice(0, 10),
+        record.status,
+        record.source,
+        record.store ?? record.platform,
+        record.claimMethod,
+        record.title,
+        record.link ?? "",
+        record.failureReason ?? "",
     ].map(csvCell).join(","));
-    return ["date,platform,store,title,link", ...rows].join("\r\n");
+    return ["date,status,source,store,claim_method,title,link,error", ...rows].join("\r\n");
 }
 
 // The Claimed tab's search field shows from this many entries; fewer fit on a screen or two.

@@ -255,6 +255,22 @@
     "message": "المصادر",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "الحالة",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "آخر تحقق ناجح",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "لم يتم التحقق بعد",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "يلزم الوصول إلى الموقع",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "ابحث عن الألعاب والأصول",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -685,6 +701,9 @@
   },
   "epicIos": {
     "message": "ألعاب iOS في الاتحاد الأوروبي فقط"
+  },
+  "epicDesktop": {
+    "message": "ألعاب الكمبيوتر"
   },
   "fabAssets": {
     "message": "أصول Fab"

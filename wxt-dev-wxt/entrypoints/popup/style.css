@@ -260,6 +260,35 @@ select {
   gap: 8px 14px;
 }
 
+.discovery-status-table {
+  inline-size: 100%;
+  margin-block-start: 10px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+
+.discovery-status-table th,
+.discovery-status-table td {
+  padding: 5px 4px;
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  text-align: start;
+  vertical-align: top;
+}
+
+.discovery-status-table th {
+  font-weight: 600;
+}
+
+.discovery-status-table th:first-child {
+  inline-size: 36%;
+}
+
+.discovery-status-table td:nth-child(2) {
+  inline-size: 27%;
+}
+
 .discovery-search {
   inline-size: 100%;
 }

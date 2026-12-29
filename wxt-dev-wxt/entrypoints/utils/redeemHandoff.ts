@@ -8,6 +8,8 @@ const REDEEM_ID_PARAM = "extRedeem";
 const LEGACY_CODE_PARAM = "extCode";
 
 export type RedeemCode = { code: string; title: string };
+// An expired link stops auto-filling, but its code stays in the pending list for manual recovery.
+export const REDEEM_HANDOFF_TTL_MS = 60 * 60 * 1000;
 
 function readParam(url: string, param: string): string | null {
     try {
@@ -15,6 +17,12 @@ function readParam(url: string, param: string): string | null {
     } catch {
         return null;
     }
+}
+
+function isFreshHandoff(entry: PendingRedemption, now: number): boolean {
+    const createdAt = Date.parse(entry.addedAt);
+    const age = now - createdAt;
+    return Number.isFinite(createdAt) && age >= 0 && age <= REDEEM_HANDOFF_TTL_MS;
 }
 
 // The address to open, or null when the code couldn't be saved. The code is pending until its store takes it,
@@ -33,7 +41,9 @@ export async function readRedeemCode(platform: RedeemPlatform, pageUrl: string):
     const legacyCode = readParam(pageUrl, LEGACY_CODE_PARAM);
     if (!id && !legacyCode) return null;
     const pending = await getStorageItem<PendingRedemption[]>(PENDING_REDEMPTIONS_STORAGE_KEY);
+    const now = Date.now();
     const entry = (Array.isArray(pending) ? pending : []).find((item) => item.platform === platform && item.code !== ""
+        && isFreshHandoff(item, now)
         && (id ? readParam(item.redeemUrl, REDEEM_ID_PARAM) === id : item.code === legacyCode));
     return entry ? { code: entry.code, title: entry.title } : null;
 }

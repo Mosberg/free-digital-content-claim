@@ -21,6 +21,9 @@ rules as existing providers.
 - Prime Gaming: Luna discovery and redeems for Epic, GOG, Amazon Games, Microsoft, and Legacy Games.
 - Popup: scheduled/manual checks, list-only mode, card picks, hide, notifications, history, pending redemptions,
   diagnostics, optional access, Android phone UI, and Safari support.
+- Claim history records store/source, extension vs. unknown claim method, and success vs. unsuccessful attempts.
+  Existing history is normalized without migration loss; failures remain separate from claimed ownership and are
+  included with successes in the formula-safe CSV export.
 - Infrastructure: storage queue, health state, keep-alive waits, localized catalogs, offline fixtures,
   live canaries, release checks, and browser-specific verification.
 
@@ -29,7 +32,7 @@ rules as existing providers.
 `DIRECTORY.md` splits its sources into games, giveaways, console/mobile stores, development assets, audio,
 UI resources, software, and tracking sites. The first implementation stage should add:
 
-1. **Discovery-only game providers** (itch.io, Fanatical, Humble, GamerPower, SteamDB, gg.deals, IsThereAnyDeal).
+1. **Discovery-only game providers** (itch.io, Humble, GamerPower, SteamDB, gg.deals, IsThereAnyDeal).
 2. **Asset directories** (Fab already has claim support; itch.io, Unity, Kenney, OpenGameArt, Poly Haven,
    ambientCG, Freesound, and Google Fonts are the highest-value metadata-first integrations).
 3. **Source aggregators** (GitHub, GitLab, Hugging Face, Openverse, and Wikimedia Commons).
@@ -38,6 +41,7 @@ UI resources, software, and tracking sites. The first implementation stage shoul
 
 ## Product constraints
 
+0. The project and all runtime features must be completely free to use; use only data sources available without paid services.
 1. No unexpected charges: only `free` or `free-to-keep` offers may reach automation.
 2. Paid, trial, free-weekend, free-to-play, and subscription items remain discoverable only if labeled correctly.
 3. No credential, cookie, password, or payment-data exfiltration.
@@ -103,6 +107,10 @@ No license badge should imply legal clearance; it is a classification hint and m
 ### Implemented foundation
 
 - Typed provider definitions and normalized discovery records exist.
+- The normalized discovery item is the shared offer record: it carries offer kind, ownership status, account requirement, explicit price, deadline, region, license name/URL, and provider/source URL metadata. Unknown values remain optional rather than guessed.
+- The Discover tab shows each source's enabled/access state and latest successful cached check. It reports configuration and cache facts, not an unverified claim of live provider health.
+- Epic free-game cards distinguish desktop, Android, and iOS offers; the iOS label retains its EU-only limitation. Existing country-blacklist and account-region gates still keep unavailable offers out of the claim list.
+- Offer cards use their available start/end dates, and announced future promotions appear in the shared Upcoming section. Epic is currently the only claim source with a distinct upcoming-free-promotions feed; no upcoming offers are inferred for providers that expose only active listings.
 - itch.io is the first read-only provider, behind optional host access.
 - GamerPower is a read-only aggregator provider behind optional host access.
 - Indie Game Bundles is a read-only RSS provider with category filtering and paid-post exclusion.
@@ -119,8 +127,10 @@ No license badge should imply legal clearance; it is a classification hint and m
 
 - Fab's direct add-to-library path refreshes the selected offer immediately before the POST and stops if that exact offer is no longer zero-priced or a challenge blocks the listing.
 - Microsoft's cross-origin redemption handoff is routed through the background to its originating tab, then consumed once so unrelated open redeem pages cannot reuse the same code.
-- Epic, Fab, and Microsoft regression coverage passes. The full offline suite passes with browser contexts serialized (42 tests), and the release checks pass (29 tests); TypeScript and Chrome/Firefox production builds pass.
-- The broader zero-charge audit remains open until every checkout and add-to-library path has been reviewed.
+- GOG, Windows, and Legacy redemption handoff links expire after one hour; expired links no longer auto-fill, while their pending codes remain available for manual recovery.
+- Audited all six active claim stores: Epic and Fab recheck zero-price checkout state before the order click; Steam requires the live `-100%` offer and submits only its first-party `/freelicense/` form; IndieGala posts only its freebies add-to-library endpoint; GOG uses its giveaway claim endpoint; Prime requires an eligible Prime offer and then uses the store-specific handoff. No paid-cart write path was found.
+- Prime regional and destination coverage, including the handoff expiry cases, passes in offline fixtures (18 Prime cases; 42 total offline cases). The complete unit suite (3,373 tests), release checks (29 tests), TypeScript, and Chrome/Firefox production builds pass.
+- Future store integrations still require their own free-only review, fixture, and verification gates before automation.
 
 ### Phase 1 - Baseline and contracts
 
@@ -135,7 +145,7 @@ Exit criteria: no provider can render an unsafe claim action, and all provider l
 ### Phase 2 - High-value read-only game discovery
 
 itch.io, GamerPower, and Indie Game Bundles currently cover free indie games and key announcements in the Discover tab.
-Add SteamDB/gg.deals/IsThereAnyDeal as link-based discovery, then Fanatical and Humble.
+Add SteamDB/gg.deals/IsThereAnyDeal as link-based discovery, then Humble.
 
 Exit criteria: list-only discovery works, URLs are allowlisted, offers are deduplicated, deadlines are
 represented, and no provider claims or adds to cart.
@@ -172,7 +182,7 @@ Only providers with stable public or account-specific evidence proceed:
 5. Add handoff or claim content script.
 6. Add unit, offline, canary, release, and first live validation.
 
-Potential candidates include itch.io account download handoff and Fanatical/Humble key handoff, but neither
+Potential candidates include itch.io account download handoff and Humble key handoff, but neither
 should enter claiming without a provider-specific security review.
 
 Exit criteria: a claim can be reproduced offline, its free status is rechecked, and live tests pass.

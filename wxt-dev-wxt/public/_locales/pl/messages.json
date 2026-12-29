@@ -219,6 +219,22 @@
     "message": "Źródła",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "Stan",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "Ostatnie pomyślne sprawdzenie",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "Jeszcze nie sprawdzono",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "Wymagany dostęp do witryny",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "Szukaj gier i zasobów",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -632,6 +648,9 @@
   },
   "epicIos": {
     "message": "Gry na iOS (tylko UE)"
+  },
+  "epicDesktop": {
+    "message": "Gry na komputery"
   },
   "fabAssets": {
     "message": "Zasoby Fab"

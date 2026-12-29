@@ -4,8 +4,8 @@ import { fakeBrowser } from 'wxt/testing';
 import { getStorageItem, setStorageItem } from '@/entrypoints/hooks/useStorage.ts';
 import { Platforms } from '../enums/platforms';
 import { readActivityLog } from './activityLog';
-import { CLAIM_HISTORY_KEY } from './claimHistory';
-import { addListedClaims, recordConfirmedClaim, startClaimHistory } from './confirmedClaims';
+import { CLAIM_FAILURE_HISTORY_KEY, CLAIM_HISTORY_KEY } from './claimHistory';
+import { addListedClaims, recordClaimFailure, recordConfirmedClaim, startClaimHistory } from './confirmedClaims';
 
 const NOW = new Date('2026-12-13T18:00:00.000Z');
 const julai = {
@@ -25,7 +25,9 @@ describe('recordConfirmedClaim', () => {
     await recordConfirmedClaim({ platform: Platforms.Epic }, 'https://store.epicgames.com/p/julai-03ca17?lang=en-US', NOW);
 
     expect(await getStorageItem('counter')).toBe(5);
-    expect(await getStorageItem(CLAIM_HISTORY_KEY)).toEqual([{ ...julai, claimedAt: NOW.toISOString() }]);
+    expect(await getStorageItem(CLAIM_HISTORY_KEY)).toEqual([{
+      ...julai, source: Platforms.Epic, claimedAt: NOW.toISOString(), claimMethod: 'extension', status: 'success',
+    }]);
   });
 
   // A Steam card took its mark only from the ownership list, so a claim that went through kept "Claim" (#435).
@@ -88,8 +90,27 @@ describe('recordConfirmedClaim', () => {
     await recordConfirmedClaim({ platform: Platforms.PrimeGaming, title: 'Horn', store: 'GOG' }, 'https://www.gog.com/redeem', NOW);
 
     expect(await getStorageItem(CLAIM_HISTORY_KEY)).toEqual([
-      { title: 'Horn', platform: Platforms.PrimeGaming, store: 'GOG', claimedAt: NOW.toISOString() },
+      {
+        title: 'Horn', platform: Platforms.PrimeGaming, source: Platforms.PrimeGaming, store: 'GOG',
+        claimedAt: NOW.toISOString(), claimMethod: 'extension', status: 'success',
+      },
     ]);
+  });
+});
+
+describe('recordClaimFailure', () => {
+  it('stores the failure separately without marking the game claimed or incrementing the count', async () => {
+    await setStorageItem('epicGames', [julai]);
+
+    await recordClaimFailure({ platform: Platforms.Epic }, julai.link, 'captcha', NOW);
+
+    expect(await getStorageItem(CLAIM_HISTORY_KEY)).toBeFalsy();
+    expect(await getStorageItem(CLAIM_FAILURE_HISTORY_KEY)).toEqual([{
+      title: 'Julai', platform: Platforms.Epic, source: Platforms.Epic, link: julai.link, img: julai.img,
+      claimedAt: NOW.toISOString(), claimMethod: 'extension', status: 'error', failureReason: 'captcha',
+    }]);
+    expect(await getStorageItem('counter')).toBeFalsy();
+    expect(await getStorageItem('epicGames')).toEqual([julai]);
   });
 });
 
@@ -126,7 +147,9 @@ describe('addListedClaims', () => {
     await addListedClaims(NOW);
     await addListedClaims(new Date('2026-12-14T09:00:00.000Z'));
 
-    expect(await getStorageItem(CLAIM_HISTORY_KEY)).toEqual([{ ...julai, claimedAt: NOW.toISOString() }]);
+    expect(await getStorageItem(CLAIM_HISTORY_KEY)).toEqual([{
+      ...julai, source: Platforms.Epic, claimedAt: NOW.toISOString(), claimMethod: 'unknown', status: 'success',
+    }]);
   });
 
   it('puts them above the claims already there and counts nothing', async () => {

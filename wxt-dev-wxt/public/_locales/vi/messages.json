@@ -183,6 +183,22 @@
     "message": "Nguồn",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "Trạng thái",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "Lần kiểm tra thành công gần nhất",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "Chưa kiểm tra",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "Cần quyền truy cập trang web",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "Tìm trò chơi và tài nguyên",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -578,6 +594,9 @@
   },
   "epicIos": {
     "message": "Game iOS (chỉ ở EU)"
+  },
+  "epicDesktop": {
+    "message": "Trò chơi trên máy tính"
   },
   "fabAssets": {
     "message": "Tài nguyên Fab"

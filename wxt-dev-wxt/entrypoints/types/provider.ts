@@ -11,6 +11,15 @@ export type OfferKind =
     | "paid"
     | "unknown";
 
+export type OwnershipStatus = "owned" | "not-owned" | "unknown" | "not-applicable";
+export type AccountRequirement = "required" | "optional" | "none" | "unknown";
+export type OfferPrice = {
+    status: "free" | "paid" | "unknown";
+    amount?: number;
+    currency?: string;
+    label?: string;
+};
+
 export type ProviderCategory = "game" | "asset" | "software" | "source";
 
 export type ProviderDefinition = {
@@ -33,6 +42,9 @@ export type ProviderDiscoveryItem = {
     sourceUrl: string;
     imageUrl?: string;
     kind: OfferKind;
+    ownership?: OwnershipStatus;
+    accountRequirement?: AccountRequirement;
+    price?: OfferPrice;
     description?: string;
     licenseUrl?: string;
     licenseName?: string;

@@ -8,12 +8,16 @@ import {logActivity, logError, pageAddress} from "@/entrypoints/utils/activityLo
 import {FAB_GAMES_KEY} from "@/entrypoints/utils/fabGiveaway.ts";
 import {steamAppId} from "@/entrypoints/utils/steamOwnership.ts";
 import {
+    addClaimFailureRecord,
     addClaimRecord,
+    CLAIM_FAILURE_HISTORY_KEY,
     CLAIM_HISTORY_KEY,
     ClaimConfirmed,
+    claimFailureRecord,
     claimRecord,
     findClaimedGame,
     pageIdentity,
+    readClaimFailures,
     readClaimHistory,
     seedClaimHistory,
 } from "@/entrypoints/utils/claimHistory.ts";
@@ -44,6 +48,19 @@ async function addToClaimHistory(claim: ClaimConfirmed, url: string | undefined,
         return;
     }
     await updateStorageItem<unknown>(CLAIM_HISTORY_KEY, (stored) => addClaimRecord(readClaimHistory(stored), record));
+}
+
+export async function recordClaimFailure(
+    claim: ClaimConfirmed,
+    url: string | undefined,
+    failureReason: string,
+    now: Date = new Date(),
+): Promise<void> {
+    const game = findClaimedGame(await readListedGames([claim.platform]), claim, url);
+    const record = claimFailureRecord(claim, game, failureReason, now);
+    if (!record) return;
+    await updateStorageItem<unknown>(CLAIM_FAILURE_HISTORY_KEY, (stored) =>
+        addClaimFailureRecord(readClaimFailures(stored), record));
 }
 
 // Otherwise a Steam or GOG card's mark comes only from the store's own lookup at the next check (#435, #426).

@@ -183,6 +183,22 @@
     "message": "來源",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "狀態",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "上次成功檢查",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "尚未檢查",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "需要網站存取權限",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "搜尋遊戲與素材",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -578,6 +594,9 @@
   },
   "epicIos": {
     "message": "iOS 遊戲（僅限歐盟）"
+  },
+  "epicDesktop": {
+    "message": "桌面遊戲"
   },
   "fabAssets": {
     "message": "Fab 資源"

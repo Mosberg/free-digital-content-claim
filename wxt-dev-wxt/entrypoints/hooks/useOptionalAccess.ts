@@ -41,6 +41,7 @@ export function useOptionalAccess() {
 
     return {
         granted,
+        isReady: grantedRead !== null,
         // What a checkbox shows: its flag AND its hosts granted.
         isOn: (toggle: AccessToggle, flag: boolean) => flag && hasAccessFor(toggle, granted),
         hasGroup: (group: AccessGroup) => granted.has(group),

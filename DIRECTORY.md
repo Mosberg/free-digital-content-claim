@@ -32,7 +32,6 @@ These stores provide permanently free games, free\-to\-play titles, temporary gi
 | [GOG](https://www.gog.com/)                                                                                      | DRM\-free games, classic games, occasional giveaways       | Free account for claiming store offers   | Promotions expire; catalog varies                         |
 | [itch.io](https://itch.io/games/free)                                                                            | Indie games, browser games, prototypes, game jams          | Often optional for downloads             | Creator\-specific restrictions                            |
 | [IndieGala](https://freebies.indiegala.com/)                                                                     | Free indie games and promotional giveaways                 | Account may be required                  | Offers and availability change                            |
-| [Fanatical](https://www.fanatical.com/)                                                                          | Promotional game keys and occasional giveaways             | Account; sometimes additional conditions | Limited keys and expiration dates                         |
 | [Humble Bundle](https://www.humblebundle.com/)                                                                   | Occasional game giveaways, promotional content             | Account may be required                  | Most bundles are paid                                     |
 | [Game Jolt](https://gamejolt.com/)                                                                               | Indie games, fan games, demos                              | Often optional                           | Creator\-controlled availability                          |
 | [Microsoft Store](https://apps.microsoft.com/)                                                                   | Free PC games, applications, demos                         | Microsoft account for some downloads     | Windows compatibility; in\-app purchases                  |
@@ -55,7 +54,6 @@ These platforms are particularly useful for discovering temporarily free commerc
 | Platform                                                                                 | Content                                      | Requirements                             | Restrictions                             |
 | ---------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
 | [IndieGala Freebies](https://freebies.indiegala.com/)                                    | Free indie games                             | Account may be needed                    | Limited\-time availability               |
-| [Fanatical](https://www.fanatical.com/)                                                  | Steam keys, promotional games                | Account and offer\-specific requirements | Key supplies can run out                 |
 | [Humble Bundle](https://www.humblebundle.com/)                                           | Bundles and occasional giveaways             | Account for redemption                   | Bundles generally require payment        |
 | [https://luna.amazon.com](https://luna.amazon.com)                                       | Claimable PC games and gaming benefits       | Eligible Amazon Prime membership         | Paid membership; redemption deadlines    |
 | [GamerPower](https://www.gamerpower.com/)                                                | Giveaway listings, game keys, DLC promotions | Depends on linked provider               | Aggregator, not the original distributor |
@@ -65,7 +63,7 @@ These platforms are particularly useful for discovering temporarily free commerc
 | [SteamDB](https://steamdb.info/)                                                         | Steam promotions and free\-game tracking     | Browsing available                       | Redirects to Steam                       |
 | [https://www.reddit.com/r/FreeGameFindings/](https://www.reddit.com/r/FreeGameFindings/) | Community\-discovered giveaways              | Reddit account for participation         | Offers require independent verification  |
 
-Recent giveaway directories document promotions across Epic, Steam, GOG, Fanatical, IndieGala, and Amazon's gaming services. [^6] [^7] [^8]
+Recent giveaway directories document promotions across Epic, Steam, GOG, IndieGala, and Amazon's gaming services. [^6] [^7] [^8]
 
 ### Important distinction
 

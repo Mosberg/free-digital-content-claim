@@ -24,8 +24,11 @@ async function renderList() {
 const record = (title: string, platform = Platforms.Steam): ClaimRecord => ({
   title,
   platform,
+  source: platform,
   link: `https://example.com/${title}`,
   claimedAt: '2026-12-10T10:00:00.000Z',
+  claimMethod: 'extension',
+  status: 'success',
 });
 
 const hiding = (title: string, platform = Platforms.Steam) =>
@@ -52,6 +55,15 @@ afterEach(() => {
 });
 
 describe('ClaimedList hidden entries', () => {
+  it('offers an export for failed attempts without listing them as claimed games', async () => {
+    await setStorageItem('claimFailureHistory', [{ ...record('Needs attention'), status: 'error', failureReason: 'captcha' }]);
+
+    await renderList();
+
+    expect(container.querySelector('.claimed-month')).toBeNull();
+    expect(container.querySelector('.claimed-footer button')).not.toBeNull();
+  });
+
   it('moves a hidden claim to the Hidden section and keeps it in the export', async () => {
     const history = [record('A'), record('B')];
     await setStorageItem('claimHistory', history);

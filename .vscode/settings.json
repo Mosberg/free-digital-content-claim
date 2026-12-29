@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "**/.wxt": true,
+    "**/dist": true,
+    "**/node_modules": true
+  },
+  "search.exclude": {
+    "**/.wxt": true,
+    "**/dist": true,
+    "**/node_modules": true
+  }
+}

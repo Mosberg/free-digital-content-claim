@@ -219,6 +219,22 @@
     "message": "Джерела",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "Стан",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "Остання успішна перевірка",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "Ще не перевірено",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "Потрібен доступ до сайту",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "Пошук ігор і ресурсів",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -631,6 +647,9 @@
   },
   "epicIos": {
     "message": "Ігри для iOS (лише ЄС)"
+  },
+  "epicDesktop": {
+    "message": "Ігри для ПК"
   },
   "fabAssets": {
     "message": "Асети Fab"

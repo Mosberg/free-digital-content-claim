@@ -8,11 +8,13 @@ import CardImage from "@/entrypoints/components/CardImage.tsx";
 import {ALL_PLATFORMS, CLAIMED_VISIBLE_PLATFORMS_KEY, isFromStores, platformsWithGames, showsStoreChips} from "@/entrypoints/utils/platformFilter.ts";
 import {
     CLAIM_HISTORY_KEY,
+    CLAIM_FAILURE_HISTORY_KEY,
     CLAIMED_SEARCH_MIN,
     claimHistoryCsv,
     ClaimRecord,
     groupByMonth,
     matchesTitleSearch,
+    readClaimFailures,
     readClaimHistory,
     storeTotals,
 } from "@/entrypoints/utils/claimHistory.ts";
@@ -25,8 +27,8 @@ import {useHiddenGames} from "@/entrypoints/hooks/useHiddenGames.ts";
 const EXPORT_FILE_NAME = "claimed-games.csv";
 
 // The byte-order mark makes Excel read the titles as UTF-8.
-function exportCsv(history: readonly ClaimRecord[]) {
-    const url = URL.createObjectURL(new Blob(["﻿" + claimHistoryCsv(history)], {type: "text/csv;charset=utf-8"}));
+function exportCsv(history: readonly ClaimRecord[], failures: readonly ClaimRecord[]) {
+    const url = URL.createObjectURL(new Blob(["﻿" + claimHistoryCsv(history, failures)], {type: "text/csv;charset=utf-8"}));
     const link = document.createElement("a");
     link.href = url;
     link.download = EXPORT_FILE_NAME;
@@ -72,6 +74,7 @@ const rowKey = (record: ClaimRecord, index: number) =>
 
 function ClaimedList() {
     const history = readClaimHistory(useStorageValue<unknown>(CLAIM_HISTORY_KEY));
+    const failures = readClaimFailures(useStorageValue<unknown>(CLAIM_FAILURE_HISTORY_KEY));
     const counter = readCounter(useStorageValue<unknown>("counter"));
     const [visiblePlatforms, setVisiblePlatforms] = useStorage<Platforms[]>(CLAIMED_VISIBLE_PLATFORMS_KEY, ALL_PLATFORMS);
     const [query, setQuery] = useState("");
@@ -87,6 +90,7 @@ function ClaimedList() {
     const isFilteredOut = !isSearchMiss && history.length > 0 && matching.length === 0;
     // The count includes claims from before the list existed.
     const hasUnlisted = counter > history.length;
+    const hasExportRecords = history.length > 0 || failures.length > 0;
 
     return (
         <div className="tab-content">
@@ -121,11 +125,11 @@ function ClaimedList() {
                     ))}
                 </FoldedSection>
             )}
-            {(hasUnlisted || history.length > 0) && (
+            {(hasUnlisted || hasExportRecords) && (
                 <div className="claimed-footer">
                     {hasUnlisted && <p className="hint">{t("claimedOlderNote")}</p>}
-                    {history.length > 0 && (
-                        <button type="button" className="link-button" onClick={() => exportCsv(history)}>
+                    {hasExportRecords && (
+                        <button type="button" className="link-button" onClick={() => exportCsv(history, failures)}>
                             {t("claimedExport")}
                         </button>
                     )}

@@ -207,6 +207,22 @@
     "message": "Sources",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "Status",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "Last successful check",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "Not checked yet",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "Needs site access",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "Search games and assets",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -688,6 +704,10 @@
   "epicIos": {
     "message": "iOS games (EU only)",
     "description": "Settings, under Epic Games: checkbox to also claim Epic's weekly free iPhone and iPad games. Epic sells iOS games in the EU only, hence the note; use the usual short name for the EU. Keep the name iOS; \"free\" is left out: everything under Epic Games is free."
+  },
+  "epicDesktop": {
+    "message": "Desktop games",
+    "description": "Game card platform label for Epic's desktop offers, as distinct from Android and iOS offers."
   },
   "fabAssets": {
     "message": "Fab assets",

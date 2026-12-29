@@ -27,7 +27,7 @@ New providers should implement an explicit capability model:
 - **automate:** provider-specific, fail-closed claim automation.
 
 The existing Epic, Steam, Fab, GOG, IndieGala, and Prime flows implement provider-specific automation.
-Future itch.io, Humble, Fanatical, GamerPower, SteamDB, gg.deals, IsThereAnyDeal, asset libraries, and
+Future itch.io, Humble, GamerPower, SteamDB, gg.deals, IsThereAnyDeal, asset libraries, and
 source catalogs should begin with discovery/link capability.
 
 ## Major modules & responsibilities

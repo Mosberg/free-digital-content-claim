@@ -7,12 +7,14 @@ import {
   matchesTitleSearch,
   CLAIM_HISTORY_LIMIT,
   claimHistoryCsv,
+  claimFailureRecord,
   ClaimRecord,
   claimRecord,
   findClaimedGame,
   groupByMonth,
   pageIdentity,
   parseClaimConfirmed,
+  readClaimFailures,
   readClaimHistory,
   seedClaimHistory,
   storeTotals,
@@ -31,7 +33,10 @@ const game = (overrides: Partial<FreeGame> = {}): FreeGame => ({
 const record = (overrides: Partial<ClaimRecord> = {}): ClaimRecord => ({
   title: 'Julai',
   platform: Platforms.Epic,
+  source: Platforms.Epic,
   claimedAt: NOW.toISOString(),
+  claimMethod: 'extension',
+  status: 'success',
   ...overrides,
 });
 
@@ -106,7 +111,8 @@ describe('findClaimedGame', () => {
 describe('claimRecord', () => {
   it('takes the listed game\'s title, link and image', () => {
     expect(claimRecord({ platform: Platforms.Epic }, game(), NOW)).toEqual({
-      title: 'Julai', platform: Platforms.Epic, link: game().link, img: game().img, claimedAt: NOW.toISOString(),
+      title: 'Julai', platform: Platforms.Epic, source: Platforms.Epic, link: game().link, img: game().img,
+      claimedAt: NOW.toISOString(), claimMethod: 'extension', status: 'success',
     });
   });
 
@@ -114,11 +120,21 @@ describe('claimRecord', () => {
     const prime = game({ title: 'Horn', platform: Platforms.PrimeGaming, store: 'GOG' });
     expect(claimRecord({ platform: Platforms.PrimeGaming, title: 'Horn' }, prime, NOW)?.store).toBe('GOG');
     expect(claimRecord({ platform: Platforms.PrimeGaming, title: 'Horn', store: 'Legacy Games' }, null, NOW))
-      .toEqual({ title: 'Horn', platform: Platforms.PrimeGaming, store: 'Legacy Games', claimedAt: NOW.toISOString() });
+      .toEqual({
+        title: 'Horn', platform: Platforms.PrimeGaming, source: Platforms.PrimeGaming, store: 'Legacy Games',
+        claimedAt: NOW.toISOString(), claimMethod: 'extension', status: 'success',
+      });
   });
 
   it('is null when neither the list nor the tab names the game', () => {
     expect(claimRecord({ platform: Platforms.Epic }, null, NOW)).toBeNull();
+  });
+
+  it('records an unsuccessful attempt separately from claimed ownership', () => {
+    expect(claimFailureRecord({ platform: Platforms.Epic }, game(), 'captcha', NOW)).toEqual({
+      title: 'Julai', platform: Platforms.Epic, source: Platforms.Epic, link: game().link, img: game().img,
+      claimedAt: NOW.toISOString(), claimMethod: 'extension', status: 'error', failureReason: 'captcha',
+    });
   });
 });
 
@@ -155,9 +171,17 @@ describe('addClaimRecord', () => {
 });
 
 describe('readClaimHistory', () => {
-  it('keeps only well-formed entries', () => {
-    expect(readClaimHistory([record(), { title: 'x' }, 'y', record({ platform: 'Origin' as Platforms })])).toEqual([record()]);
+  it('keeps only well-formed entries and infers legacy metadata without guessing the claim method', () => {
+    const legacy = { title: 'Old game', platform: Platforms.Epic, claimedAt: NOW.toISOString() };
+    expect(readClaimHistory([record(), legacy, { title: 'x' }, 'y', record({ platform: 'Origin' as Platforms })]))
+      .toEqual([record(), { ...legacy, source: Platforms.Epic, claimMethod: 'unknown', status: 'success' }]);
     expect(readClaimHistory(undefined)).toEqual([]);
+  });
+
+  it('keeps unsuccessful events out of claimed ownership', () => {
+    const failure = record({ status: 'error', failureReason: 'unfinished' });
+    expect(readClaimHistory([failure])).toEqual([]);
+    expect(readClaimFailures([failure])).toEqual([failure]);
   });
 });
 
@@ -165,8 +189,8 @@ describe('seedClaimHistory', () => {
   it('starts with this week\'s games marked claimed, once each', () => {
     const lists = [game({ claimed: true }), game({ title: 'Zi' }), game({ claimed: true }),
       game({ title: 'Horn', platform: Platforms.PrimeGaming, store: 'GOG', claimed: true })];
-    expect(seedClaimHistory(lists, NOW).map((r) => `${r.platform}|${r.store ?? ''}|${r.title}`))
-      .toEqual(['Epic Games||Julai', 'Prime Gaming|GOG|Horn']);
+    expect(seedClaimHistory(lists, NOW).map((r) => `${r.platform}|${r.store ?? ''}|${r.title}|${r.claimMethod}`))
+      .toEqual(['Epic Games||Julai|unknown', 'Prime Gaming|GOG|Horn|unknown']);
   });
 });
 
@@ -193,22 +217,23 @@ describe('storeTotals', () => {
 });
 
 describe('claimHistoryCsv', () => {
-  it('writes one row per claim under a header', () => {
+  it('exports success and error events with source, destination, method and outcome', () => {
     const csv = claimHistoryCsv([
       record({ link: 'https://store.epicgames.com/p/julai-03ca17' }),
-      record({ title: 'Horn, "Deluxe"', platform: Platforms.PrimeGaming, store: 'GOG' }),
-    ]);
+      record({ title: 'Horn, "Deluxe"', platform: Platforms.PrimeGaming, source: Platforms.PrimeGaming, store: 'GOG' }),
+    ], [record({ title: 'Other', status: 'error', failureReason: 'captcha', claimedAt: '2026-12-14T10:00:00.000Z' })]);
     expect(csv.split('\r\n')).toEqual([
-      'date,platform,store,title,link',
-      '2026-12-13,Epic Games,,Julai,https://store.epicgames.com/p/julai-03ca17',
-      '2026-12-13,Prime Gaming,GOG,"Horn, ""Deluxe""",',
+      'date,status,source,store,claim_method,title,link,error',
+      '2026-12-14,error,Epic Games,Epic Games,extension,Other,,captcha',
+      '2026-12-13,success,Epic Games,Epic Games,extension,Julai,https://store.epicgames.com/p/julai-03ca17,',
+      '2026-12-13,success,Prime Gaming,GOG,extension,"Horn, ""Deluxe""",,',
     ]);
   });
 
   // A spreadsheet would run a title that starts like a formula.
   it('keeps a title that looks like a formula as text', () => {
     expect(claimHistoryCsv([record({ title: '=HYPERLINK("x")' })]).split('\r\n')[1])
-      .toBe('2026-12-13,Epic Games,,"\'=HYPERLINK(""x"")",');
+      .toBe('2026-12-13,success,Epic Games,Epic Games,extension,"\'=HYPERLINK(""x"")",,');
   });
 });
 

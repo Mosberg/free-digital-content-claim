@@ -2,28 +2,29 @@
 
 > Source: workspace analysis, `DIRECTORY.md`, and the current `wxt-dev-wxt/` implementation.
 > This is a product and engineering backlog, not a claim that every listed website is safe or practical to automate.
+> Cost policy: the project and its runtime features must be completely free to use; do not add integrations that require paid services.
 
 ## P0 - Keep claiming safe and reliable
 
 - [x] Added the root MIT `LICENSE`; the Chrome build now includes it in extension output.
-- [ ] Audit every checkout and add-to-library path against the zero-charge rules before new store work.
-- [ ] Add a shared, typed "free offer" model with `ownership`, `deadline`, `region`, `account`, `price`, `license`, and `source` metadata.
+- [x] Audit every active checkout and add-to-library path against the zero-charge rules before new store work.
+- [x] Add a shared, typed "free offer" model with ownership, deadline, region, account, price, license, and source metadata.
 - [x] Strengthen Epic checkout tests for paid buttons, disabled paid controls, split React text, total rows, reloads, and stale-page rechecks.
 - [x] Strengthen Fab tests for listing-to-add price rechecks, Cloudflare, EULA, and Epic checkout handoff.
-- [ ] Expand Prime tests for regional redirects, handoff expiry, and each redemption destination.
+- [x] Expand Prime tests for regional redirects, handoff expiry, and each redemption destination.
 - [x] Bind Microsoft redeem-code handoffs to the originating tab and consume each handoff once.
 - [ ] Add store-specific offline fixtures for every future claim integration before it reaches live automation.
 - [x] Add live canary coverage for every active discovery provider; claim-provider gates remain per integration.
-- [ ] Publish a provider status matrix in the popup or diagnostics page.
+- [x] Publish a provider status matrix in the popup or diagnostics page.
 - [x] Replace remaining stale core documentation references and "Needs Verification" markers with source-backed status.
 - [x] Run compile, unit, build, offline, and release verification gates after this implementation phase.
 
 ## P1 - First-party discovery improvements
 
 - [x] Replace the temporary discovery-provider switches/results under Settings with a dedicated, searchable Games/Assets discovery view.
-- [ ] Improve the existing Epic mobile and region handling with explicit desktop/mobile offer labels.
-- [ ] Show upcoming games consistently across all stores that expose dates.
-- [ ] Preserve and export game history with store, source, claim method, and success/error status.
+- [x] Improve the existing Epic mobile and region handling with explicit desktop/mobile offer labels.
+- [x] Show upcoming games consistently across all stores that expose dates.
+- [x] Preserve and export game history with store, source, claim method, and success/error status.
 - [ ] Add a global search across the Free Games and claimed lists.
 - [ ] Add sorting by deadline, date added, title, store, and claim status.
 - [ ] Add per-store search and discovery toggles instead of a monolithic feature toggle.
@@ -57,7 +58,6 @@ offer, checkout, and fixture evidence.
 
 - [x] Add itch.io discovery for free games and demos.
 - [x] Add itch.io free asset discovery; keep license unknown until item-level terms are verified.
-- [ ] Add Fanatical discovery for free keys and paid-vs-free classification.
 - [ ] Add Humble Bundle discovery for genuinely free promotions, excluding paid bundles.
 - [x] Add GamerPower discovery and normalize external-provider links.
 - [x] Add Indie Game Bundles discovery for announcements and key promotions.

@@ -2,7 +2,7 @@ import {useId, useState} from "react";
 import {FreeGame} from "@/entrypoints/types/freeGame.ts";
 import {Platforms} from "@/entrypoints/enums/platforms.ts";
 import type {SkipReason} from "@/entrypoints/utils/skipRules.ts";
-import {gameDateLabel, platformLabel, skipLabel} from "@/entrypoints/utils/popupText.ts";
+import {freeGamePlatformLabel, gameDateLabel, skipLabel} from "@/entrypoints/utils/popupText.ts";
 import {t} from "@/entrypoints/utils/i18n.ts";
 import HideButton from "@/entrypoints/components/HideButton.tsx";
 import CardImage from "@/entrypoints/components/CardImage.tsx";
@@ -63,7 +63,7 @@ function GameCard({game, isNew = false, canOpen = false, canClaim = false, skipp
                     <div className="game-meta">
                         <p>
                             {isNew && <span className="game-new">{t("gameNewTag")}</span>}
-                            <span className="game-store" translate="no">{platformLabel(game)}</span>
+                            <span className="game-store" translate="no">{freeGamePlatformLabel(game)}</span>
                         </p>
                         {dateLabel && <p>{dateLabel}</p>}
                     </div>

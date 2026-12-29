@@ -5,14 +5,15 @@ import { useOptionalAccess } from "@/entrypoints/hooks/useOptionalAccess.ts";
 import type { ProviderCategory, ProviderDiscoveryCache } from "@/entrypoints/types/provider.ts";
 import type { AccessToggle } from "@/entrypoints/utils/optionalAccess.ts";
 import { filterDiscoveryItems } from "@/entrypoints/utils/discoverySearch.ts";
-import { isProviderUrl, providerById } from "@/entrypoints/utils/providerRegistry.ts";
+import { isProviderUrl, providerById, PROVIDER_REGISTRY } from "@/entrypoints/utils/providerRegistry.ts";
 import { migrateProviderDiscoveryStorage } from "@/entrypoints/utils/providerStorageMigration.ts";
+import { discoveryProviderStatus } from "@/entrypoints/utils/providerStatus.ts";
 import { ITCH_IO_ASSETS_CACHE_KEY, ITCH_IO_DISCOVERY_CACHE_KEY } from "@/entrypoints/utils/itchIoDiscovery.ts";
 import { GAMERPOWER_DISCOVERY_CACHE_KEY } from "@/entrypoints/utils/gamerPowerDiscovery.ts";
 import { IGB_DISCOVERY_CACHE_KEY } from "@/entrypoints/utils/indieGameBundlesDiscovery.ts";
 import { KENNEY_DISCOVERY_CACHE_KEY } from "@/entrypoints/utils/kenneyDiscovery.ts";
 import { POLY_HAVEN_DISCOVERY_CACHE_KEY } from "@/entrypoints/utils/polyHavenDiscovery.ts";
-import { t } from "@/entrypoints/utils/i18n.ts";
+import { formatLocale, t } from "@/entrypoints/utils/i18n.ts";
 
 interface ProviderToggleProps {
     label: string;
@@ -93,6 +94,7 @@ function DiscoveryView() {
         {
             label: "itch.io",
             accessToggle: "itchIoDiscoveryEnabled" as const,
+            enabled: itchEnabled === true,
             checked: migrationReady && access.isOn("itchIoDiscoveryEnabled", itchEnabled),
             setEnabled: setItchEnabled,
             providerIds: ["itch.io", "itch.io-assets"],
@@ -101,6 +103,7 @@ function DiscoveryView() {
         {
             label: "GamerPower",
             accessToggle: "gamerPowerDiscoveryEnabled" as const,
+            enabled: gamerPowerEnabled === true,
             checked: migrationReady && access.isOn("gamerPowerDiscoveryEnabled", gamerPowerEnabled),
             setEnabled: setGamerPowerEnabled,
             providerIds: ["gamerpower"],
@@ -109,6 +112,7 @@ function DiscoveryView() {
         {
             label: "Indie Game Bundles",
             accessToggle: "indieGameBundlesDiscoveryEnabled" as const,
+            enabled: bundlesEnabled === true,
             checked: migrationReady && access.isOn("indieGameBundlesDiscoveryEnabled", bundlesEnabled),
             setEnabled: setBundlesEnabled,
             providerIds: ["indie-game-bundles"],
@@ -117,6 +121,7 @@ function DiscoveryView() {
         {
             label: "Kenney",
             accessToggle: "kenneyAssetsDiscoveryEnabled" as const,
+            enabled: kenneyEnabled === true,
             checked: migrationReady && access.isOn("kenneyAssetsDiscoveryEnabled", kenneyEnabled),
             setEnabled: setKenneyEnabled,
             providerIds: ["kenney-assets"],
@@ -125,12 +130,26 @@ function DiscoveryView() {
         {
             label: "Poly Haven",
             accessToggle: "polyHavenDiscoveryEnabled" as const,
+            enabled: polyHavenEnabled === true,
             checked: migrationReady && access.isOn("polyHavenDiscoveryEnabled", polyHavenEnabled),
             setEnabled: setPolyHavenEnabled,
             providerIds: ["poly-haven"],
             refreshErrorLabel: "Poly Haven",
         },
     ];
+    const cachesByProviderId: Record<string, ProviderDiscoveryCache | null> = {
+        "itch.io": itchGames,
+        "itch.io-assets": itchAssets,
+        gamerpower: gamerPower,
+        "indie-game-bundles": bundles,
+        "kenney-assets": kenney,
+        "poly-haven": polyHaven,
+    };
+    const statusLabels = {
+        on: t("skipRulesOn"),
+        off: t("skipRulesOff"),
+        "access-missing": t("discoveryAccessMissing"),
+    };
 
     const enabledProviderIds = useMemo(
         () => new Set(providerRows.filter((provider) => provider.checked).flatMap((provider) => provider.providerIds)),
@@ -164,6 +183,44 @@ function DiscoveryView() {
                             requestAccess={access.setWithAccess}/>
                     ))}
                 </div>
+                {migrationReady && access.isReady && (
+                    <table className="discovery-status-table">
+                            <caption className="visually-hidden">{t("discoverySources")}</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">{t("discoverySources")}</th>
+                                    <th scope="col">{t("discoveryStatus")}</th>
+                                    <th scope="col">{t("discoveryLastSuccess")}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {PROVIDER_REGISTRY.map((provider) => {
+                                    const setting = providerRows.find((row) => row.accessToggle === provider.accessToggle);
+                                    const enabled = setting?.enabled === true;
+                                    const accessGranted = setting !== undefined && access.isOn(provider.accessToggle, true);
+                                    const status = discoveryProviderStatus(enabled, accessGranted);
+                                    const cache = cachesByProviderId[provider.id];
+                                    const checkedAt = cache?.providerId === provider.id && typeof cache.checkedAt === "string"
+                                        ? new Date(cache.checkedAt)
+                                        : null;
+                                    const lastChecked = checkedAt
+                                        && !Number.isNaN(checkedAt.getTime())
+                                        && checkedAt.getTime() <= Date.now()
+                                        ? checkedAt
+                                        : null;
+                                    return (
+                                        <tr key={provider.id}>
+                                            <th scope="row">{provider.name}</th>
+                                            <td>{statusLabels[status]}</td>
+                                            <td>{lastChecked
+                                                ? lastChecked.toLocaleString(formatLocale())
+                                                : t("discoveryNeverChecked")}</td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                    </table>
+                )}
             </section>
             <section className="group">
                 <h2>{t("discoveryTab")}</h2>

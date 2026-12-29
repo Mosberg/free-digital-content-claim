@@ -183,6 +183,22 @@
     "message": "แหล่งที่มา",
     "description": "Heading above optional discovery-provider switches."
   },
+  "discoveryStatus": {
+    "message": "สถานะ",
+    "description": "Column heading for a discovery provider's enabled or host-access state."
+  },
+  "discoveryLastSuccess": {
+    "message": "ตรวจสอบสำเร็จล่าสุด",
+    "description": "Column heading for the most recent successful cached discovery refresh."
+  },
+  "discoveryNeverChecked": {
+    "message": "ยังไม่เคยตรวจสอบ",
+    "description": "Discovery status when no successful provider refresh is cached."
+  },
+  "discoveryAccessMissing": {
+    "message": "ต้องอนุญาตการเข้าถึงเว็บไซต์",
+    "description": "Discovery status when the provider is enabled but its optional host permission is not granted."
+  },
   "discoverySearch": {
     "message": "ค้นหาเกมและแอสเซ็ต",
     "description": "Placeholder and accessible name for the discovery search field."
@@ -577,6 +593,9 @@
   },
   "epicIos": {
     "message": "เกม iOS (เฉพาะ EU)"
+  },
+  "epicDesktop": {
+    "message": "เกมเดสก์ท็อป"
   },
   "fabAssets": {
     "message": "แอสเซ็ต Fab"
