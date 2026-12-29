@@ -34,6 +34,15 @@ export function pickFreeOffer(listing: unknown, preferred: FabLicenseSlug): FabO
   return offers.find((offer) => offer.slug === preferred) ?? offers[0] ?? null;
 }
 
+export function hasFreeFabOffer(listing: unknown, expected: Pick<FabOffer, "offerId" | "slug">): boolean {
+  const licences = listing && typeof listing === "object" ? (listing as { licenses?: unknown }).licenses : undefined;
+  if (!Array.isArray(licences)) return false;
+  return licences.some((licence) => {
+    const offer = freeOffer(licence);
+    return offer?.offerId === expected.offerId && offer.slug === expected.slug;
+  });
+}
+
 // `discountedPrice` is null on a licence that isn't discounted; only the number 0 is free.
 export type PricedLicence = Record<string, unknown> & {
   priceTier: Record<string, unknown> & { discountedPrice: number | null };

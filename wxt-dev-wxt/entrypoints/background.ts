@@ -38,6 +38,14 @@ import {fetchKenneyDiscovery} from "@/entrypoints/utils/kenneyDiscovery.ts";
 import {fetchPolyHavenDiscovery} from "@/entrypoints/utils/polyHavenDiscovery.ts";
 import {PROVIDER_REGISTRY} from "@/entrypoints/utils/providerRegistry.ts";
 import {refreshRequestedProviders} from "@/entrypoints/utils/providerRefresh.ts";
+import {
+  isFreshRedeemStash,
+  isMicrosoftRedeemFrameUrl,
+  isMicrosoftRedeemPage,
+  MICROSOFT_REDEEM_STASHES_KEY,
+  readMicrosoftRedeemStashes,
+  type MicrosoftRedeemStash,
+} from "@/entrypoints/utils/microsoftRedeem.ts";
 
 type GogClaimAttempt = { title: string; at: string };
 import {markSteamOwned, parseSteamOwnedApps, STEAM_OWNERSHIP_RECHECK_MS, STEAM_USERDATA_URL, steamAppId, withLastSteamMarks, withShownSteamMarks} from "@/entrypoints/utils/steamOwnership.ts";
@@ -1560,11 +1568,56 @@ export const background = {
     }
   },
 
+  async stashMicrosoftRedeemCode(data: unknown, sender?: Browser.runtime.MessageSender): Promise<boolean> {
+    const tabId = sender?.tab?.id;
+    const url = sender?.url;
+    if (tabId == null || sender?.frameId !== 0 || !url || !isMicrosoftRedeemPage(url)) return false;
+    if (!data || typeof data !== "object"
+      || typeof (data as { code?: unknown }).code !== "string"
+      || typeof (data as { title?: unknown }).title !== "string") return false;
+
+    const payload = data as { code: string; title: string };
+    const stash: MicrosoftRedeemStash = {
+      code: payload.code,
+      title: payload.title,
+      redeemUrl: url,
+      stashedAt: Date.now(),
+    };
+    if (!isFreshRedeemStash(stash, Date.now())) return false;
+
+    await setStorageItem("pendingMicrosoftRedeemCode", null);
+    await updateStorageItem<unknown>(MICROSOFT_REDEEM_STASHES_KEY, (stored) => {
+      const stashes = readMicrosoftRedeemStashes(stored, Date.now());
+      stashes[String(tabId)] = stash;
+      return stashes;
+    });
+    return true;
+  },
+
+  async takeMicrosoftRedeemCode(sender?: Browser.runtime.MessageSender): Promise<MicrosoftRedeemStash | null> {
+    const tabId = sender?.tab?.id;
+    if (tabId == null || sender?.frameId == null || sender.frameId === 0
+      || !isMicrosoftRedeemFrameUrl(sender.url ?? "")) return null;
+
+    let stash: MicrosoftRedeemStash | null = null;
+    await updateStorageItem<unknown>(MICROSOFT_REDEEM_STASHES_KEY, (stored) => {
+      const stashes = readMicrosoftRedeemStashes(stored, Date.now());
+      stash = stashes[String(tabId)] ?? null;
+      delete stashes[String(tabId)];
+      return Object.keys(stashes).length > 0 ? stashes : null;
+    });
+    return stash;
+  },
+
   async handleMessage(request: MessageRequest, sender?: Browser.runtime.MessageSender) {
     if (request.target !== "background") return;
     if (POPUP_ACTIONS.has(request.action) && isFromWebPage(sender)) return;
 
-    if (request.action === "claim") {
+    if (request.action === "stashMicrosoftRedeemCode") {
+      return this.stashMicrosoftRedeemCode(request.data, sender);
+    } else if (request.action === "takeMicrosoftRedeemCode") {
+      return this.takeMicrosoftRedeemCode(sender);
+    } else if (request.action === "claim") {
       await this.unlessRunning(() => this.getFreeGamesList(true, undefined, "Claim now"));
     } else if (request.action === "refreshProviders") {
       const requestedIds: unknown = request.data?.providerIds;

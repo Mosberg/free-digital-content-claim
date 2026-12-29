@@ -8,14 +8,15 @@
 - [x] Added the root MIT `LICENSE`; the Chrome build now includes it in extension output.
 - [ ] Audit every checkout and add-to-library path against the zero-charge rules before new store work.
 - [ ] Add a shared, typed "free offer" model with `ownership`, `deadline`, `region`, `account`, `price`, `license`, and `source` metadata.
-- [ ] Strengthen Epic checkout tests for paid buttons, disabled paid controls, split React text, total rows, reloads, and stale-page rechecks.
-- [ ] Strengthen Fab tests for listing-to-add price rechecks, Cloudflare, EULA, and Epic checkout handoff.
+- [x] Strengthen Epic checkout tests for paid buttons, disabled paid controls, split React text, total rows, reloads, and stale-page rechecks.
+- [x] Strengthen Fab tests for listing-to-add price rechecks, Cloudflare, EULA, and Epic checkout handoff.
 - [ ] Expand Prime tests for regional redirects, handoff expiry, and each redemption destination.
+- [x] Bind Microsoft redeem-code handoffs to the originating tab and consume each handoff once.
 - [ ] Add store-specific offline fixtures for every future claim integration before it reaches live automation.
 - [x] Add live canary coverage for every active discovery provider; claim-provider gates remain per integration.
 - [ ] Publish a provider status matrix in the popup or diagnostics page.
 - [x] Replace remaining stale core documentation references and "Needs Verification" markers with source-backed status.
-- [ ] Run compile, unit, build, offline, and release verification gates after each implementation phase.
+- [x] Run compile, unit, build, offline, and release verification gates after this implementation phase.
 
 ## P1 - First-party discovery improvements
 

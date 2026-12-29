@@ -54,8 +54,8 @@ describe('claimFabAssets', () => {
     const outcome = await promise;
 
     expect(outcome).toEqual({ signedIn: true, results: [{ ...asset(A), outcome: 'claimed' }] });
-    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'add', 'states']);
-    expect(requests[3]).toEqual({ kind: 'add', uid: A, offerId: '86cc7f1333974d3b8ce21c06ee9ca590' });
+    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'listing', 'add', 'states']);
+    expect(requests[4]).toEqual({ kind: 'add', uid: A, offerId: '86cc7f1333974d3b8ce21c06ee9ca590' });
     expect(pause).toHaveBeenCalled();
   });
 
@@ -92,7 +92,7 @@ describe('claimFabAssets', () => {
     const outcome = await promise;
 
     expect(outcome.results.map((r) => r.outcome)).toEqual(['signed-out', 'signed-out']);
-    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'add']);
+    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'listing', 'add']);
   });
 
   it('never posts when the price is no longer 0', async () => {
@@ -102,6 +102,34 @@ describe('claimFabAssets', () => {
     });
 
     expect((await promise).results[0].outcome).toBe('not-free');
+    expect(kinds(requests)).not.toContain('add');
+  });
+
+  it('rechecks the selected offer after agreement checks and never adds it if it became paid', async () => {
+    let listingReads = 0;
+    const { promise, requests } = run([asset(A)], (r) => {
+      if (r.kind === 'states') return states({ [A]: false });
+      if (r.kind === 'listing') return ok(++listingReads === 1 ? listing : pricedListing(37.16));
+      return status(204);
+    });
+
+    expect((await promise).results[0].outcome).toBe('not-free');
+    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'listing']);
+    expect(kinds(requests)).not.toContain('add');
+  });
+
+  it('stops at a Cloudflare challenge on the final listing read without adding', async () => {
+    let listingReads = 0;
+    const { promise, requests } = run([asset(A)], (r) => {
+      if (r.kind === 'states') return states({ [A]: false });
+      if (r.kind === 'listing') {
+        return ++listingReads === 1 ? ok(listing) : { status: 200, body: null, challenged: true };
+      }
+      return status(204);
+    });
+
+    expect((await promise).results[0].outcome).toBe('action');
+    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'listing']);
     expect(kinds(requests)).not.toContain('add');
   });
 
@@ -140,7 +168,7 @@ describe('claimFabAssets', () => {
     });
 
     expect((await promise).results[0]).toMatchObject({ outcome: 'failed', step: 'confirm', status: 200 });
-    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'add', 'states', 'states']);
+    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'listing', 'add', 'states', 'states']);
     expect(pause).toHaveBeenLastCalledWith(3000);
   });
 
@@ -155,7 +183,7 @@ describe('claimFabAssets', () => {
     });
 
     expect((await promise).results[0].outcome).toBe('claimed');
-    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'add', 'states', 'states']);
+    expect(kinds(requests)).toEqual(['states', 'account', 'listing', 'listing', 'add', 'states', 'states']);
     expect(pause.mock.calls.map(([ms]) => ms)).toEqual([1000, 1000, 1000, 1000, 3000]);
   });
 
@@ -340,9 +368,37 @@ describe('claimFabAssets', () => {
         results: [{ ...asset(A), outcome: 'claimed' }, { ...asset(B), outcome: 'claimed' }],
       });
       expect(kinds(requests)).toEqual([
-        'states', 'account', 'listing', 'agreement', 'acceptAgreement', 'account', 'add', 'states', 'listing', 'add', 'states',
+        'states', 'account', 'listing', 'agreement', 'acceptAgreement', 'account', 'listing', 'add', 'states',
+        'listing', 'listing', 'add', 'states',
       ]);
       expect(requests[4]).toEqual({ kind: 'acceptAgreement', version: '1' });
+    });
+
+    it('does not add when the price changes while the agreement is accepted', async () => {
+      let accepted = false;
+      let listingReads = 0;
+      const request = vi.fn(async (r: FabPageRequest) => {
+        if (r.kind === 'account') return ok({ hasAcceptedBuyerTos: accepted ? 'accepted' : 'not_accepted' });
+        if (r.kind === 'agreement') return ok({ version: '1' });
+        if (r.kind === 'acceptAgreement') {
+          accepted = true;
+          return status(200);
+        }
+        if (r.kind === 'states') return states({ [A]: false });
+        if (r.kind === 'listing') return ok(++listingReads === 1 ? listing : pricedListing(37.16));
+        return status(204);
+      });
+
+      const outcome = await claimFabAssets([asset(A)], 'personal', request, async () => {}, noCheckout);
+
+      expect(outcome).toEqual({
+        signedIn: true,
+        acceptedAgreement: true,
+        results: [{ ...asset(A), outcome: 'not-free' }],
+      });
+      expect(kinds(request.mock.calls.map(([r]) => r))).toEqual([
+        'states', 'account', 'listing', 'agreement', 'acceptAgreement', 'account', 'listing',
+      ]);
     });
 
     it('accepts nothing for an asset that turns out not free', async () => {

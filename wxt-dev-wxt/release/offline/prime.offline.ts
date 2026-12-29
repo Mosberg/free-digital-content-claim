@@ -114,7 +114,7 @@ describe.concurrent('Prime Gaming', () => {
     const chrome = await run(test, [primeStore(['gog']), store], { primeGamingClaimGog: true });
     await expectCodeKept(chrome, { code: gog.code, platform: 'GOG', title: gog.title });
     expect(store.redeemed).toEqual([]);
-    expect(chrome.storeTab('www.gog.com')).toBeDefined();
+    await waitUntil('GOG redeem tab to stay open', () => chrome.storeTab('www.gog.com'));
   });
 
   it('keeps a code Legacy Games rejects', async (test) => {

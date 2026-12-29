@@ -11242,7 +11242,7 @@ describe('Fab claims', () => {
 
     await runner.handleMessage({ target: 'background', action: 'claimListedGame', data: { platform: Platforms.Fab, link: fabLink(UIDS[0]) } });
 
-    expect(requests.map((request) => request.kind)).toEqual(['states', 'account', 'listing', 'agreement', 'acceptAgreement', 'account', 'add', 'states']);
+    expect(requests.map((request) => request.kind)).toEqual(['states', 'account', 'listing', 'agreement', 'acceptAgreement', 'account', 'listing', 'add', 'states']);
     expect(Object.keys(await getStorageItem<Record<string, string>>('cardClaimAt') ?? {})).toEqual([Platforms.Fab]);
   });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import listing from '../tests/fixtures/fab/listing.json';
-import { FAB_LICENSE_KEY, hasReadablePrice, pickFreeOffer, readFabLicense, readsAsFabListing } from './fabLicense';
+import { FAB_LICENSE_KEY, hasFreeFabOffer, hasReadablePrice, pickFreeOffer, readFabLicense, readsAsFabListing } from './fabLicense';
 
 const PERSONAL = { offerId: '86cc7f1333974d3b8ce21c06ee9ca590', slug: 'personal', isListedFree: false, name: 'Personal' };
 const PROFESSIONAL = { offerId: 'f68ab0b6d7814ebcb9e2b8661c511f74', slug: 'professional', isListedFree: false, name: 'Professional' };
@@ -77,6 +77,14 @@ describe('pickFreeOffer', () => {
     expect(pickFreeOffer({ licenses: 'x' }, 'personal')).toBeNull();
     const noOffer = { licenses: [{ slug: 'personal', priceTier: { discountedPrice: 0 } }] };
     expect(pickFreeOffer(noOffer, 'personal')).toBeNull();
+  });
+});
+
+describe('hasFreeFabOffer', () => {
+  it('requires the same offer id and slug to still be listed at zero', () => {
+    expect(hasFreeFabOffer(listing, PERSONAL)).toBe(true);
+    expect(hasFreeFabOffer(withDiscounts(37.16, 65.05), PERSONAL)).toBe(false);
+    expect(hasFreeFabOffer(withDiscounts(0, 0), { ...PERSONAL, offerId: '00000000000000000000000000000000' })).toBe(false);
   });
 });
 

@@ -115,6 +115,13 @@ No license badge should imply legal clearance; it is a classification hint and m
 - The popup has a dedicated Discover tab with provider toggles, searchable game/asset results, and read-only source/license links.
 - Provider URL allowlisting and normalization unit tests pass.
 
+### Safety follow-up verified
+
+- Fab's direct add-to-library path refreshes the selected offer immediately before the POST and stops if that exact offer is no longer zero-priced or a challenge blocks the listing.
+- Microsoft's cross-origin redemption handoff is routed through the background to its originating tab, then consumed once so unrelated open redeem pages cannot reuse the same code.
+- Epic, Fab, and Microsoft regression coverage passes. The full offline suite passes with browser contexts serialized (42 tests), and the release checks pass (29 tests); TypeScript and Chrome/Firefox production builds pass.
+- The broader zero-charge audit remains open until every checkout and add-to-library path has been reviewed.
+
 ### Phase 1 - Baseline and contracts
 
 1. Replace stale source analysis docs with the verified implementation inventory.

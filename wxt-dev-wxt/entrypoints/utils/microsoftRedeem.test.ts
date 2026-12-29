@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
     isFreshRedeemStash,
     isMicrosoftRedeemFrame,
+    isMicrosoftRedeemFrameUrl,
+    isMicrosoftRedeemPage,
     MICROSOFT_REDEEM_URL,
     REDEEM_STASH_MAX_AGE_MS,
 } from '@/entrypoints/utils/microsoftRedeem.ts';
@@ -18,6 +20,15 @@ describe('isMicrosoftRedeemFrame', () => {
         expect(isMicrosoftRedeemFrame('/store/purchase/buynowui/checkout')).toBe(false);
         expect(isMicrosoftRedeemFrame('/store/purchase/buynowui/')).toBe(false);
         expect(isMicrosoftRedeemFrame('/store/purchase/buynowui/redeemnowish')).toBe(false);
+    });
+});
+
+describe('Microsoft redeem URL checks', () => {
+    it('accepts only the first-party top page and redeem frame', () => {
+        expect(isMicrosoftRedeemPage(MICROSOFT_REDEEM_URL)).toBe(true);
+        expect(isMicrosoftRedeemFrameUrl('https://www.microsoft.com/store/purchase/buynowui/redeemnow')).toBe(true);
+        expect(isMicrosoftRedeemPage('https://example.com/billing/redeem')).toBe(false);
+        expect(isMicrosoftRedeemFrameUrl('https://www.microsoft.com/store/purchase/buynowui/checkout')).toBe(false);
     });
 });
 

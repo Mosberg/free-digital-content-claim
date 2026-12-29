@@ -1,4 +1,4 @@
-import { pickFreeOffer, readsAsFabListing, type FabLicenseSlug, type FabOffer } from "./fabLicense";
+import { hasFreeFabOffer, pickFreeOffer, readsAsFabListing, type FabLicenseSlug, type FabOffer } from "./fabLicense";
 import type { FabPageRequest, FabPageResponse } from "./fabPageRequest";
 import type { FabCheckoutEnd } from "./fabCheckout";
 
@@ -196,6 +196,8 @@ async function claimOne(asset: FabAsset, preferred: FabLicenseSlug, calls: Claim
 
   await pause(FAB_CALL_SPACING_MS);
   const listing = await request({ kind: "listing", uid: asset.uid });
+  const listingStop = stoppedBy(listing);
+  if (listingStop) return { ...asset, outcome: listingStop };
   if (listing.status !== 200) return fail("listing", listing);
 
   if (!readsAsFabListing(listing.body, asset.uid)) return { ...asset, outcome: "failed", step: "listing", status: listing.status };
@@ -208,7 +210,17 @@ async function claimOne(asset: FabAsset, preferred: FabLicenseSlug, calls: Claim
   if (agreement.hold) return { ...asset, outcome: agreement.hold, step: agreement.step, status: agreement.status };
   if (!offer.isListedFree) return checkOut(asset, offer, calls);
 
+  // Agreement acceptance can outlast a sale: verify this exact offer is still free immediately before the POST.
   await pause(FAB_CALL_SPACING_MS);
+  const currentListing = await request({ kind: "listing", uid: asset.uid });
+  const currentListingStop = stoppedBy(currentListing);
+  if (currentListingStop) return { ...asset, outcome: currentListingStop };
+  if (currentListing.status !== 200) return fail("listing", currentListing);
+  if (!readsAsFabListing(currentListing.body, asset.uid)) {
+    return { ...asset, outcome: "failed", step: "listing", status: currentListing.status };
+  }
+  if (!hasFreeFabOffer(currentListing.body, offer)) return { ...asset, outcome: "not-free" };
+
   const added = await request({ kind: "add", uid: asset.uid, offerId: offer.offerId });
   if (added.status < 200 || added.status > 299) return fail("add", added);
 
