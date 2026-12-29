@@ -1,0 +1,22 @@
+{
+  "screenshot-1-games": {
+    "h": "Prevzame brezplačne igre iz petih trgovin",
+    "s": "Epic Games, Steam, GOG, Prime Gaming in IndieGala."
+  },
+  "screenshot-2-settings": {
+    "h": "Izberite trgovine in uro",
+    "s": "Ali pa naj preverja kar vsako uro."
+  },
+  "screenshot-3-prime": {
+    "h": "Igre Prime Gaming pošlje, kamor želite",
+    "s": "Amazon Games, Epic, GOG, Microsoft Store ali Legacy Games."
+  },
+  "screenshot-4-library": {
+    "h": "Poglejte, kaj je brezplačno zdaj in kaj kmalu",
+    "s": "In katere igre že imate v knjižnici."
+  },
+  "screenshot-5-pending": {
+    "h": "Hrani kode, dokler jih ne unovčite",
+    "s": "Če trgovina zahteva captcho, koda počaka tukaj."
+  }
+}

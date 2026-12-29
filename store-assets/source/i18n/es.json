@@ -1,0 +1,22 @@
+{
+  "screenshot-1-games": {
+    "h": "Reclama juegos gratis de cinco tiendas",
+    "s": "Epic Games, Steam, GOG, Prime Gaming e IndieGala."
+  },
+  "screenshot-2-settings": {
+    "h": "Elige las tiendas y la hora",
+    "s": "O deja que revise hasta una vez por hora."
+  },
+  "screenshot-3-prime": {
+    "h": "Los juegos de Prime Gaming van a donde elijas",
+    "s": "Amazon Games, Epic, GOG, Microsoft Store o Legacy Games."
+  },
+  "screenshot-4-library": {
+    "h": "Mira qué es gratis ahora y qué viene después",
+    "s": "Y qué juegos ya están en tu biblioteca."
+  },
+  "screenshot-5-pending": {
+    "h": "Guarda los códigos hasta que los canjees",
+    "s": "Si una tienda pide un captcha, el código espera aquí."
+  }
+}

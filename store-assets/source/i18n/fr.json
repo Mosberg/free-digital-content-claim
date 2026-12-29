@@ -1,0 +1,22 @@
+{
+  "screenshot-1-games": {
+    "h": "Récupère les jeux gratuits de cinq boutiques",
+    "s": "Epic Games, Steam, GOG, Prime Gaming et IndieGala."
+  },
+  "screenshot-2-settings": {
+    "h": "Choisissez les boutiques et l’heure",
+    "s": "Ou laissez-le vérifier jusqu’à toutes les heures."
+  },
+  "screenshot-3-prime": {
+    "h": "Les jeux Prime Gaming vont où vous voulez",
+    "s": "Amazon Games, Epic, GOG, Microsoft Store ou Legacy Games."
+  },
+  "screenshot-4-library": {
+    "h": "Voyez ce qui est gratuit maintenant et ensuite",
+    "s": "Et quels jeux sont déjà dans votre bibliothèque."
+  },
+  "screenshot-5-pending": {
+    "h": "Garde les codes jusqu’à ce que vous les utilisiez",
+    "s": "Si une boutique demande un captcha, le code attend ici."
+  }
+}
