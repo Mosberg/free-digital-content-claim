@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Epic Games Store, Steam, GOG, IndieGala ve Prime Gaming'den ücretsiz oyunları otomatik olarak alın. Giriş yapmış olmanız yeterli."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "tr"
@@ -599,13 +599,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: captcha'yı çözün, alım kendiliğinden tamamlanacak."
+    "message": "Free Digital Content Claimer: captcha'yı çözün, alım kendiliğinden tamamlanacak."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: Sayfada istenen işlemi tamamlayın. Oyun otomatik olarak alınacak."
+    "message": "Free Digital Content Claimer: Sayfada istenen işlemi tamamlayın. Oyun otomatik olarak alınacak."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: Oyun otomatik olarak alınacak. Hiçbir şeye tıklamanıza gerek yok."
+    "message": "Free Digital Content Claimer: Oyun otomatik olarak alınacak. Hiçbir şeye tıklamanıza gerek yok."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -867,7 +867,7 @@
     "message": "Amazon'da aç"
   },
   "reviewPromptTitle": {
-    "message": "Free Game Claimer hoşunuza gitti mi?"
+    "message": "Free Digital Content Claimer hoşunuza gitti mi?"
   },
   "reviewPromptBody_one": {
     "message": "Sizin için $COUNT$ oyun aldı. Kısa bir puanlama, diğer oyuncuların bulmasına yardımcı olur.",
@@ -957,7 +957,7 @@
     "message": "Devamını oku"
   },
   "welcomeTitle": {
-    "message": "Free Game Claimer nasıl çalışır"
+    "message": "Free Digital Content Claimer nasıl çalışır"
   },
   "welcomeText": {
     "message": "Bu tarayıcıda giriş yaptığınız mağaza hesaplarıyla ücretsiz oyunları alır. Zaten giriş yaptıysanız yapmanız gereken bir şey yok."

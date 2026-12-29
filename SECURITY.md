@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you have found a security vulnerability in **Free Game Claimer**, please report it privately so we can address it before it affects users.
+If you have found a security vulnerability in **Free Digital Content Claimer**, please report it privately so we can address it before it affects users.
 
 > **Bought something by accident?** Turn off automatic claiming or uninstall the extension immediately, then request a refund directly from the store. Once that is handled, send us a report with the date, time, and total of the order.
 

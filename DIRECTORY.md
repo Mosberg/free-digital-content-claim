@@ -1,6 +1,6 @@
 # 🎮 The Ultimate Directory of Free Games, Game Bundles, Assets & Digital Content
 
-> **Free Game Claimer integration note:** This directory is research input for the browser extension.
+> **Free Digital Content Claimer integration note:** This directory is research input for the browser extension.
 > It is not a list of implemented providers. Review [`TODO.md`](TODO.md) and [`PLAN.md`](PLAN.md) for the
 > provider backlog and security/verification requirements. An entry here does not imply free-to-keep
 > ownership, claim automation, or a license for redistribution or commercial use.

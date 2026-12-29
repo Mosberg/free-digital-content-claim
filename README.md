@@ -1,6 +1,6 @@
-# Free Game Claimer
+# Free Digital Content Claimer
 
-![Free Game Claimer claims free games from Epic Games, Steam, GOG, Prime Gaming and IndieGala](docs/readme/banner.png)
+![Free Digital Content Claimer claims free games from Epic Games, Steam, GOG, Prime Gaming and IndieGala](docs/readme/banner.png)
 
 A browser extension that automatically checks stores on a schedule and claims free games for the accounts you're signed in to. Supports **Epic Games Store**, **Steam**, **GOG**, **IndieGala**, and **Prime Gaming**.
 
@@ -15,14 +15,16 @@ A browser extension that automatically checks stores on a schedule and claims fr
 ## Features
 
 ### Supported Stores
-- **Epic Games Store:** Weekly free games, 100%-off sales, and free mobile games for Android and iOS *(iOS is EU only)*.
+
+- **Epic Games Store:** Weekly free games, 100%-off sales, and free mobile games for Android and iOS _(iOS is EU only)_.
 - **Steam:** Free-to-keep games, with an optional minimum review score filter.
 - **GOG:** Store giveaways.
 - **IndieGala:** Freebies and the daily Wheel of Fortune (won Steam keys are activated automatically).
-- **Prime Gaming:** Claims offers and redeems codes on Amazon Games, Epic Games, GOG, Microsoft Store, or Legacy Games *(requires Amazon Prime)*.
-- **Fab:** Limited-time free assets on Epic's asset store *(off by default; automatically accepts Fab's license agreement if you haven't already)*.
+- **Prime Gaming:** Claims offers and redeems codes on Amazon Games, Epic Games, GOG, Microsoft Store, or Legacy Games _(requires Amazon Prime)_.
+- **Fab:** Limited-time free assets on Epic's asset store _(off by default; automatically accepts Fab's license agreement if you haven't already)_.
 
 ### Scheduling & Management
+
 - **Flexible scheduling:** Checks on browser start, every 1, 6, or 12 hours, daily at a set hour, or when a new Epic free game drops. Includes a **Claim now** button for immediate checks.
 - **List-only mode:** Tracks and lists free games without auto-claiming, letting you claim only the ones you want from their cards.
 - **Game library view:** Lists current and upcoming free games, filterable by store. Hidden games are still claimed in the background.
@@ -63,33 +65,33 @@ free-to-keep claims. See [`TODO.md`](TODO.md) and [`PLAN.md`](PLAN.md) for the f
 
 The first automatic claim runs **30 minutes** after installation.
 
-> **Background behavior:** Claims only run while the browser is open. On Android, Firefox pauses in the background and runs checks the next time you open it. To claim while your PC is off, run the browser on an always-on machine in a normal window *(Epic blocks headless browsers)*, or consider a server-friendly CLI alternative like [vogler/free-games-claimer](https://github.com/vogler/free-games-claimer).
+> **Background behavior:** Claims only run while the browser is open. On Android, Firefox pauses in the background and runs checks the next time you open it. To claim while your PC is off, run the browser on an always-on machine in a normal window _(Epic blocks headless browsers)_, or consider a server-friendly CLI alternative like [vogler/free-games-claimer](https://github.com/vogler/free-games-claimer).
 
 ## Permissions
 
 The extension uses your existing browser sessions and clicks the same claim buttons you would.
 
-| Permission | Purpose |
-| :--- | :--- |
-| **Steam & Epic Games** | Find and claim free games |
-| **Other stores** *(GOG, IndieGala, Prime, Fab)* | Requested only when you enable that store |
-| **Tabs** | Open a store page in the background and close it after claiming *(browsers label this as "Read browsing history")* |
-| **Scripting** | Click the claim button on the opened store page |
-| **Alarms** | Trigger checks on your schedule |
-| **Storage** | Save your settings and claimed games locally |
-| **Request headers** | Ensure requests to Amazon Luna succeed |
+| Permission                                      | Purpose                                                                                                            |
+| :---------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| **Steam & Epic Games**                          | Find and claim free games                                                                                          |
+| **Other stores** _(GOG, IndieGala, Prime, Fab)_ | Requested only when you enable that store                                                                          |
+| **Tabs**                                        | Open a store page in the background and close it after claiming _(browsers label this as "Read browsing history")_ |
+| **Scripting**                                   | Click the claim button on the opened store page                                                                    |
+| **Alarms**                                      | Trigger checks on your schedule                                                                                    |
+| **Storage**                                     | Save your settings and claimed games locally                                                                       |
+| **Request headers**                             | Ensure requests to Amazon Luna succeed                                                                             |
 
 ## Privacy
 
 - **Local only:** Your sign-ins, settings, and claimed games stay in your browser. There is no backend server, no analytics, and no tracking.
 - **No credential access:** The extension never sees your passwords and cannot read unrelated websites.
 - **Legacy Games:** If you enter a Legacy Games email, it is sent directly to Legacy Games and nowhere else.
-- **Uninstall feedback:** Uninstalling opens a feedback page on `svitspindler.com` with the extension version and browser in the URL *(on Chrome, also browser language and install date)*.
+- **Uninstall feedback:** Uninstalling opens a feedback page on `svitspindler.com` with the extension version and browser in the URL _(on Chrome, also browser language and install date)_.
 - **Bug reports:** Clicking **Report a problem** opens a GitHub issue form with diagnostic info. Nothing is posted until you submit it. On Chrome, diagnostics are pre-filled via the URL; on Firefox, they are copied to your clipboard to paste.
 
 ## Compared to `free-games-claimer`
 
-[vogler/free-games-claimer](https://github.com/vogler/free-games-claimer) is a command-line tool built for Node or Docker. **Free Game Claimer** runs directly in your browser with no server required, and adds support for Steam and IndieGala.
+[vogler/free-games-claimer](https://github.com/vogler/free-games-claimer) is a command-line tool built for Node or Docker. **Free Digital Content Claimer** runs directly in your browser with no server required, and adds support for Steam and IndieGala.
 
 ## Development
 
@@ -112,7 +114,9 @@ npm run zip              # Package store zip (use zip:firefox for Firefox)
 
 ### Loading a local build
 
-* **Chrome:** Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/chrome-mv3`.
-* **Firefox:** Open `about:debugging`, select **This Firefox**, click **Load Temporary Add-on**, and select `dist/firefox-mv2/manifest.json`.
+- **Chrome:** Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/chrome-mv3`.
+- **Firefox:** Open `about:debugging`, select **This Firefox**, click **Load Temporary Add-on**, and select `dist/firefox-mv2/manifest.json`.
+
+```
 
 ```

@@ -1,4 +1,4 @@
-# Free Game Claimer - Implementation TODO
+# Free Digital Content Claimer - Implementation TODO
 
 > Source: workspace analysis, `DIRECTORY.md`, and the current `wxt-dev-wxt/` implementation.
 > This is a product and engineering backlog, not a claim that every listed website is safe or practical to automate.

@@ -34,11 +34,13 @@
 ### Task 1: First-claim wait helpers
 
 **Files:**
+
 - Modify: `entrypoints/utils/scheduling.ts`
 - Create: `entrypoints/utils/welcome.ts`
 - Test: `entrypoints/utils/scheduling.test.ts`
 
 **Interfaces:**
+
 - Produces (scheduling.ts): `FIRST_CLAIM_ALARM = "firstClaim"`, `FIRST_CLAIM_DELAY_MINUTES = 30`, `FIRST_CLAIM_AT_KEY = "firstClaimAt"`, `firstClaimTime(installedAt: Date): string` (ISO, +30 min), `isFirstClaimWaiting(lastOpened: unknown, firstClaimAt: unknown, now: Date): boolean`.
 - Produces (welcome.ts): `WELCOME_URL = "https://svitspindler.com/free-game-claimer#setup"`, `WELCOME_PENDING_KEY = "welcomePending"`, `markWelcomeDone(): Promise<void>` (stores `false`).
 
@@ -57,10 +59,12 @@
 ### Task 2: List Epic's games without claiming
 
 **Files:**
+
 - Modify: `entrypoints/background.ts` (`getEpicGamesList` ~828, new `listGamesAfterInstall`)
 - Test: `entrypoints/tests/background.test.ts` (new `describe('listing after install')`)
 
 **Interfaces:**
+
 - Produces: `getEpicGamesList(shouldClaim = true, force = false, listExtras = shouldClaim)` — `listExtras` replaces `shouldClaim` as `loadEpicExtras`'s argument; `listGamesAfterInstall(): Promise<void>` — if Epic's toggle is on (`resolvePlatformToggles({ epicCheck }).claimEpic`), calls `getEpicGamesList(false, false, true)`; never throws (errors → `console.error` + `logError("listGamesAfterInstall", e)`); never touches Steam, GOG, IndieGala or Prime.
 
 - [ ] **Step 1: Write the failing tests:**
@@ -77,14 +81,17 @@
 ### Task 3: No claim at install; the 30-minute wait
 
 **Files:**
+
 - Modify: `entrypoints/background.ts` (`handleInstall` ~812, `checkAndClaimIfDue` ~263, alarm listener ~181, `initializeAlarms` ~307, new `handleFirstClaimAlarm`)
 - Test: `entrypoints/tests/background.test.ts` (rewrite `describe('handleInstall')`; new `describe('first claim wait')`)
 
 **Interfaces:**
+
 - Consumes: Task 1's constants/functions, `WELCOME_URL`, `WELCOME_PENDING_KEY`; Task 2's `listGamesAfterInstall`.
 - Produces: `handleFirstClaimAlarm(): Promise<void>`; constant `FIRST_CLAIM_BUSY_RETRY_MINUTES = 5` (background.ts).
 
 Behaviour (spec §1):
+
 - `handleInstall('install')`, in order: mark What's new seen (unchanged); `firstClaimAt = firstClaimTime(now)` stored under `FIRST_CLAIM_AT_KEY`; `WELCOME_PENDING_KEY = true`; `browser.alarms.create(FIRST_CLAIM_ALARM, { when: Date.parse(firstClaimAt) })`; activity log `installed <version>; first claim <ISO time>`; `browser.tabs.create({ url: WELCOME_URL, active: true })` (failure → `logError("openWelcomePage", e)`, continues); `await this.listGamesAfterInstall()`. **No** `checkIfActiveAndDue`, `lastOpened` untouched.
 - `checkAndClaimIfDue`: right after reading `lastOpened`, read `firstClaimAt`; `if (isFirstClaimWaiting(lastOpened, firstClaimAt, new Date())) return;` (inside the existing `isChecking` guard).
 - Alarm listener: `alarm.name === FIRST_CLAIM_ALARM` → `void this.handleFirstClaimAlarm()`.
@@ -112,10 +119,12 @@ Behaviour (spec §1):
 ### Task 4: A claiming run ends the wait; problem report
 
 **Files:**
+
 - Modify: `entrypoints/background.ts` (`getFreeGamesList` ~361, new `endFirstClaimWait`), `entrypoints/utils/problemReport.ts` (`describeSchedule`, `describeAlarms` ~178-195)
 - Test: `entrypoints/tests/background.test.ts` (new `describe('ending the first claim wait')`), `entrypoints/utils/problemReport.test.ts`
 
 **Interfaces:**
+
 - Produces: `endFirstClaimWait(): Promise<void>` — removes `FIRST_CLAIM_AT_KEY`, sets `WELCOME_PENDING_KEY` to `false`, clears `FIRST_CLAIM_ALARM`, and stamps `lastOpened = now` only if it is unset. Called at the end of `getFreeGamesList`'s `try` (after `checks()`) only when `this.storeChecksThisRun > 0 && this.unreachableStoresThisRun < this.storeChecksThisRun`. Every claiming run goes through `getFreeGamesList` ("Claim now", "Try again", scheduled), so all count.
 
 - [ ] **Step 1: Write the failing tests:**
@@ -131,14 +140,17 @@ Behaviour (spec §1):
 ### Task 5: "Log in" without claiming; sign-in recheck
 
 **Files:**
+
 - Modify: `entrypoints/background.ts` (remove `checkPlatformLogin` ~1304 and its `checkPlatformLogin` message ~706; add `recheckLogins` and its message), `entrypoints/components/LoginStatus.tsx`, `entrypoints/popup/App.tsx`, `entrypoints/utils/popupText.ts`, `public/_locales/*/messages.json` (only if a tooltip changes)
 - Test: `entrypoints/tests/background.test.ts` (replace `describe('checkPlatformLogin')` with `describe('recheckLogins')`), `entrypoints/utils/popupText.test.ts`
 
 **Interfaces:**
+
 - Produces (background): message `{ target: "background", action: "recheckLogins" }` → `recheckLogins(now = new Date())`; constants `LOGIN_RECHECK_AT_KEY = "loginRecheckAt"`, `LOGIN_RECHECK_MIN_GAP_MS = 120_000`.
 - Produces (popupText): `type LoginDisplay = "signedIn" | "accountWarning" | "signedOut" | "unchecked"`; `loginDisplay(state: LoginState, hasAccountWarning: boolean): LoginDisplay` — `true` + warning → `accountWarning`; `true` → `signedIn`; `false` → `signedOut`; anything else → `unchecked`.
 
 `recheckLogins` (spec §3): returns at once if `this.isRunInProgress`, or if `LOGIN_RECHECK_AT_KEY` is less than 2 minutes before `now`; otherwise stores `now` and, for each of GOG, IndieGala, Prime Gaming that is **effective** (toggle on per `resolvePlatformToggles` and `hasAccessFor(toggle, granted)`) and whose `LOGIN_STATE_KEYS[platform]` value is not `true`:
+
 - GOG: `fetchGiveaway(fetch)` → if not `unauthorized`, `recordLoginState(GOG, true)`. No list write, no `getGogGamesList`.
 - IndieGala: `fetchFreebiesPage(fetch)` → if `loginState === true`, record `true`. No list write.
 - Prime: `lookup = await this.loadPrimeLookup(await this.lunaSiteOrigin())`; `status === "ok"` → record `true`; `"no-prime"` → record `true` and `recordPrimeMembership(false)`; anything else → nothing. No `missingLunaRegionalHost`, no tab, no health.
@@ -165,10 +177,12 @@ Behaviour (spec §1):
 ### Task 6: "Claim unfinished" dialog
 
 **Files:**
+
 - Modify: `entrypoints/utils/popupText.ts` (`canRetryClaim` ~14), `entrypoints/components/HealthStatus.tsx`, `public/_locales/*/messages.json`
 - Test: `entrypoints/utils/popupText.test.ts`
 
 **Interfaces:**
+
 - Produces: `canRetryClaim(Platforms.Epic, "unfinished") === true`; other stores and `network`/`changed` stay `false`.
 - New messages: `healthReportIfRepeats` = "Keeps happening?", `healthReportIt` = "Report it". Changed: `healthUnfinishedHelp` = "A claim on $STORE$ stopped before the game was added. Press Try again, or it's tried again on the next run."
 
@@ -181,15 +195,17 @@ Behaviour (spec §1):
 ### Task 7: Welcome card
 
 **Files:**
+
 - Modify: `entrypoints/utils/sponsorPrompt.ts` (`PromptChoice`, `PromptState`, `choosePrompt`), `entrypoints/hooks/usePromptChoice.ts`, `entrypoints/popup/App.tsx`, `entrypoints/utils/popupText.ts`, `public/_locales/*/messages.json`
 - Create: `entrypoints/components/WelcomeCard.tsx`
 - Test: `entrypoints/utils/sponsorPrompt.test.ts`, `entrypoints/utils/popupText.test.ts`
 
 **Interfaces:**
+
 - Consumes: `WELCOME_PENDING_KEY`, `WELCOME_URL`, `markWelcomeDone` (Task 1); `FIRST_CLAIM_AT_KEY` (Task 1).
 - Produces: `PromptChoice` gains `'welcome'`; `PromptState` gains `welcomePending: unknown`; `choosePrompt` returns `'welcome'` first when `welcomePending === true`.
 - Produces (popupText): `firstClaimLabel(firstClaimAt: unknown, now: Date, locale: string): string | null` — invalid/missing → `null`; time ≤ now → `t("welcomeFirstClaimSoon")`; same local day → `t("welcomeFirstClaimAt", time)`; later day → `t("welcomeFirstClaimTomorrow", time)`; `time` = `toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })`.
-- New messages (en): `welcomeTitle` "How Free Game Claimer works"; `welcomeText` "It claims free games with the store accounts you're signed in to in this browser. If you're signed in already, there's nothing to do."; `welcomeFirstClaimAt` "First claim at $TIME$"; `welcomeFirstClaimTomorrow` "First claim tomorrow at $TIME$"; `welcomeFirstClaimSoon` "First claim starts in a moment"; `welcomeFirstClaimRunning` "First claim running…"; `welcomeAutoClaimOff` "Auto-claim is off: press Claim now to claim."; `welcomeGotIt` "Got it"; `welcomeHowItWorks` "How it works".
+- New messages (en): `welcomeTitle` "How Free Digital Content Claimer works"; `welcomeText` "It claims free games with the store accounts you're signed in to in this browser. If you're signed in already, there's nothing to do."; `welcomeFirstClaimAt` "First claim at $TIME$"; `welcomeFirstClaimTomorrow` "First claim tomorrow at $TIME$"; `welcomeFirstClaimSoon` "First claim starts in a moment"; `welcomeFirstClaimRunning` "First claim running…"; `welcomeAutoClaimOff` "Auto-claim is off: press Claim now to claim."; `welcomeGotIt` "Got it"; `welcomeHowItWorks` "How it works".
 
 `WelcomeCard({ onAnswered })`: `<section className="prompt-card welcome-card">` with title, text, one status line (priority: `isClaiming` → running; `active === false` → auto-claim off; else `firstClaimLabel`), actions: **Claim now** (`btn btn-primary`, sends `{ action: "claim", target: "background" }`, disabled while `isClaiming`, then `markWelcomeDone()` + `onAnswered()`), **Got it** (`btn btn-secondary`, `markWelcomeDone()` + `onAnswered()`), link **How it works** (`prompt-link`, `WELCOME_URL`, new tab). Live values via `useStorageValue`. `App.tsx` renders it for `choice === 'welcome'`; `usePromptChoice` reads `WELCOME_PENDING_KEY`.
 
@@ -204,14 +220,16 @@ Behaviour (spec §1):
 ### Task 8: "Coming next" section and the game meta line
 
 **Files:**
+
 - Modify: `entrypoints/components/GamesList.tsx`, `entrypoints/components/GameCard.tsx`, `entrypoints/utils/popupText.ts`, `public/_locales/*/messages.json`
 - Test: `entrypoints/utils/popupText.test.ts`
 
 **Interfaces:**
-- Produces: `gameMetaLine(game: FreeGame, now?: Date, locale?: string): string` — `platformLabel(game)`, then ` · ` + `gameDateLabel(game, now, locale)` when it is not null, for current **and** upcoming games.
+
+- Produces: `gameMetaLine(game: FreeGame, now?: Date, locale?: string): string` — `platformLabel(game)`, then `·` + `gameDateLabel(game, now, locale)` when it is not null, for current **and** upcoming games.
 - New messages: `comingNextTitle` "Coming next ($COUNT$)", `comingNextHide` "Hide", `comingNextShow` "Show". Removed from all 8 catalogs: `upcomingFilter`, `upcomingFilterTooltip`, `gameUpcoming`.
 
-`GamesList`: the filter bar holds only `PlatformFilter`. Current games (filtered) render as the list; then, when the platform filter leaves ≥ 1 upcoming game, a `<section className="upcoming-section">` with `<h2 className="section-heading">{comingNextTitle(count)}</h2>` and a `link-button` toggling `showFutureGames` (`Hide`/`Show`, `aria-expanded`), and the upcoming list only while shown. `gamesFilterEmpty` shows only when neither list has a game. `GameCard`: one meta line from `gameMetaLine`; claimed → `<span className="game-claimed">` with "In library"/"Collected" (no ✓) in the same line after ` · `; no separate upcoming line.
+`GamesList`: the filter bar holds only `PlatformFilter`. Current games (filtered) render as the list; then, when the platform filter leaves ≥ 1 upcoming game, a `<section className="upcoming-section">` with `<h2 className="section-heading">{comingNextTitle(count)}</h2>` and a `link-button` toggling `showFutureGames` (`Hide`/`Show`, `aria-expanded`), and the upcoming list only while shown. `gamesFilterEmpty` shows only when neither list has a game. `GameCard`: one meta line from `gameMetaLine`; claimed → `<span className="game-claimed">` with "In library"/"Collected" (no ✓) in the same line after `·`; no separate upcoming line.
 
 - [ ] **Step 1: Write the failing tests:** `gameMetaLine` for a current game with an end date (`"Epic Games · Free until …"`), an upcoming game with a range (`"Epic Games · … – …"`), a Prime game with a store (`"Prime Gaming → GOG · …"`), and a game without dates (`"Steam"`).
 - [ ] **Step 2: Run** → FAIL.
@@ -222,13 +240,16 @@ Behaviour (spec §1):
 ### Task 9: Popup polish (styles and icons)
 
 **Files:**
+
 - Create: `entrypoints/components/Icon.tsx`
 - Modify: `entrypoints/popup/style.css`, `HealthStatus.tsx`, `PopupHeader.tsx`, `SponsorMilestonePrompt.tsx`, `ReviewPrompt.tsx`, `PendingRedemptions.tsx`, `PlatformFilter.tsx`, `GameCard.tsx` (class names only where needed)
 
 **Interfaces:**
+
 - Produces: `Icon({ name: "warning" | "heart" | "close", className?: string })` — inline 12×12 SVG, `viewBox="0 0 16 16"`, `fill="none"`, `stroke="currentColor"`, `strokeWidth={1.5}`, `aria-hidden="true"`, `focusable="false"`.
 
 Spec §5, as concrete rules:
+
 - Tokens: `--radius` → `6px`; new `--radius-sm: 4px`; remove `--upcoming` (uses → `--warn`); remove `--sponsor-soft` gradient uses.
 - `.chip` → 4 px corners, height 24 px; off: `color: var(--muted)`, `border: 1px solid var(--line)`, transparent; on: `background: var(--surface-hover)`, `color: var(--text)`, `border-color: var(--faint)`. Remove `.chip-upcoming`.
 - `.game-list`: no gap; `.game-card`: no border/background/radius; `padding: 8px 4px`; `border-top: 1px solid var(--line)` from the second row; hover `background: var(--surface)`; image keeps 104×58 with 4 px corners. Remove `.game-upcoming`. `.game-claimed` inline.
@@ -249,6 +270,7 @@ Spec §5, as concrete rules:
 ### Task 10: Version, docs and live check
 
 **Files:**
+
 - Modify: `wxt-dev-wxt/package.json` (`version` → `4.1.0`), `CLAUDE.md` (first claim after install, `recheckLogins`, welcome card, "Coming next"; remove the `checkPlatformLogin` mention), `README.md` only if it says install claims at once.
 
 - [ ] **Step 1:** Bump the version, update the docs.

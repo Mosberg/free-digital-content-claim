@@ -18,15 +18,18 @@ export const WARNING_MARKER = "<!-- scam-comment-guard -->";
 export const WARNING_BODY = `${WARNING_MARKER}
 A comment on this issue told readers to run a command. Don't run it: commands like that download and run malware.
 
-Free Game Claimer never needs you to run anything in PowerShell, Terminal or the Run box, or to download a fix. If you ran the command, run a full antivirus scan (on Windows, a Microsoft Defender Offline scan) and change your passwords from another device.
+Free Digital Content Claimer never needs you to run anything in PowerShell, Terminal or the Run box, or to download a fix. If you ran the command, run a full antivirus scan (on Windows, a Microsoft Defender Offline scan) and change your passwords from another device.
 `;
 
-const isWarning = (comment) => comment.user?.login === WARNING_AUTHOR && Boolean(comment.body?.includes(WARNING_MARKER));
+const isWarning = (comment) =>
+  comment.user?.login === WARNING_AUTHOR &&
+  Boolean(comment.body?.includes(WARNING_MARKER));
 
 export async function guardComment({ event, api }) {
   const { action, comment, issue } = event;
   if (!CHECKED_ACTIONS.has(action)) return { outcome: "ignored" };
-  if (TRUSTED_ASSOCIATIONS.has(comment.author_association)) return { outcome: "trusted" };
+  if (TRUSTED_ASSOCIATIONS.has(comment.author_association))
+    return { outcome: "trusted" };
 
   const rule = findScamCommand(comment.body);
   if (rule === null) return { outcome: "ignored" };
@@ -34,7 +37,13 @@ export async function guardComment({ event, api }) {
   const deleteError = await deleteUnlessGone(api, comment.id);
   const warned = await warnOnce(api, issue.number);
   if (deleteError) throw deleteError;
-  return { outcome: "removed", rule, author: comment.user?.login ?? "unknown", issue: issue.number, warned };
+  return {
+    outcome: "removed",
+    rule,
+    author: comment.user?.login ?? "unknown",
+    issue: issue.number,
+    warned,
+  };
 }
 
 async function deleteUnlessGone(api, commentId) {
@@ -54,7 +63,9 @@ async function warnOnce(api, issueNumber) {
 
   const mine = await api.createComment(issueNumber, WARNING_BODY);
   const after = await api.listComments(issueNumber);
-  const isFirst = !after.some((other) => isWarning(other) && other.id < mine.id);
+  const isFirst = !after.some(
+    (other) => isWarning(other) && other.id < mine.id,
+  );
   if (isFirst) return true;
 
   await api.deleteComment(mine.id);
@@ -81,7 +92,10 @@ function githubApi({ token, repository, apiUrl }) {
       return call(method, path, body, true);
     }
     if (!response.ok) {
-      throw Object.assign(new Error(`${method} ${path}: HTTP ${response.status}`), { status: response.status });
+      throw Object.assign(
+        new Error(`${method} ${path}: HTTP ${response.status}`),
+        { status: response.status },
+      );
     }
     return response.status === 204 ? null : response.json();
   }
@@ -89,7 +103,10 @@ function githubApi({ token, repository, apiUrl }) {
   async function listComments(issueNumber) {
     let comments = [];
     for (let page = 1; page <= MAX_COMMENT_PAGES; page++) {
-      const batch = await call("GET", `/issues/${issueNumber}/comments?per_page=${PAGE_SIZE}&page=${page}`);
+      const batch = await call(
+        "GET",
+        `/issues/${issueNumber}/comments?per_page=${PAGE_SIZE}&page=${page}`,
+      );
       comments = [...comments, ...batch];
       if (batch.length < PAGE_SIZE) break;
     }
@@ -99,15 +116,25 @@ function githubApi({ token, repository, apiUrl }) {
   return {
     deleteComment: (id) => call("DELETE", `/issues/comments/${id}`),
     listComments,
-    createComment: (issueNumber, body) => call("POST", `/issues/${issueNumber}/comments`, { body }),
+    createComment: (issueNumber, body) =>
+      call("POST", `/issues/${issueNumber}/comments`, { body }),
   };
 }
 
 async function main() {
-  const { GITHUB_EVENT_PATH, GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_STEP_SUMMARY } = process.env;
+  const {
+    GITHUB_EVENT_PATH,
+    GITHUB_TOKEN,
+    GITHUB_REPOSITORY,
+    GITHUB_STEP_SUMMARY,
+  } = process.env;
   const apiUrl = process.env.GITHUB_API_URL ?? "https://api.github.com";
   const event = JSON.parse(await readFile(GITHUB_EVENT_PATH, "utf8"));
-  const api = githubApi({ token: GITHUB_TOKEN, repository: GITHUB_REPOSITORY, apiUrl });
+  const api = githubApi({
+    token: GITHUB_TOKEN,
+    repository: GITHUB_REPOSITORY,
+    apiUrl,
+  });
 
   const result = await guardComment({ event, api });
   if (result.outcome !== "removed") return;
@@ -117,7 +144,10 @@ async function main() {
   if (GITHUB_STEP_SUMMARY) await appendFile(GITHUB_STEP_SUMMARY, `${line}\n`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   main().catch((error) => {
     console.error(error.message);
     process.exitCode = 1;

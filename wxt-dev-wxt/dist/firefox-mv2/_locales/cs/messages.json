@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Automaticky získává hry zdarma z Epic Games Store, Steam, GOG, IndieGala a Prime Gaming. Stačí zůstat přihlášený."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "cs"
@@ -626,13 +626,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: vyřešte captchu a získávání se dokončí samo."
+    "message": "Free Digital Content Claimer: vyřešte captchu a získávání se dokončí samo."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: udělejte, co tato stránka žádá, a získávání se dokončí samo."
+    "message": "Free Digital Content Claimer: udělejte, co tato stránka žádá, a získávání se dokončí samo."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: získávání bude pokračovat samo. Nemusíte na nic klikat."
+    "message": "Free Digital Content Claimer: získávání bude pokračovat samo. Nemusíte na nic klikat."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -894,7 +894,7 @@
     "message": "Otevřít na Amazonu"
   },
   "reviewPromptTitle": {
-    "message": "Líbí se vám Free Game Claimer?"
+    "message": "Líbí se vám Free Digital Content Claimer?"
   },
   "reviewPromptBody_one": {
     "message": "Rozšíření vám už získalo $COUNT$ hru. Krátké hodnocení pomůže ostatním hráčům ho najít.",
@@ -1002,7 +1002,7 @@
     "message": "Číst více"
   },
   "welcomeTitle": {
-    "message": "Jak funguje Free Game Claimer"
+    "message": "Jak funguje Free Digital Content Claimer"
   },
   "welcomeText": {
     "message": "Rozšíření získává hry zdarma na účty obchodů přihlášené v tomto prohlížeči. Pokud už přihlášení máte, není potřeba nic dělat."

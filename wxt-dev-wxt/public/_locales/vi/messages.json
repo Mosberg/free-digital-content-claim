@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: game miễn phí Epic, Steam"
+    "message": "Free Digital Content Claimer: game miễn phí Epic, Steam"
   },
   "extDescription": {
     "message": "Tự động nhận game miễn phí từ Epic Games Store, Steam, GOG, IndieGala và Prime Gaming. Chỉ cần luôn đăng nhập."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "vi"
@@ -600,13 +600,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: hãy giải captcha, việc nhận game sẽ tự hoàn tất."
+    "message": "Free Digital Content Claimer: hãy giải captcha, việc nhận game sẽ tự hoàn tất."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: hãy làm theo yêu cầu của trang này, việc nhận game sẽ tự hoàn tất."
+    "message": "Free Digital Content Claimer: hãy làm theo yêu cầu của trang này, việc nhận game sẽ tự hoàn tất."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: việc nhận game sẽ tự tiếp tục. Bạn không cần nhấn gì cả."
+    "message": "Free Digital Content Claimer: việc nhận game sẽ tự tiếp tục. Bạn không cần nhấn gì cả."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -868,7 +868,7 @@
     "message": "Mở trên Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Bạn có thích Free Game Claimer không?"
+    "message": "Bạn có thích Free Digital Content Claimer không?"
   },
   "reviewPromptBody_one": {
     "message": "Tiện ích đã nhận $COUNT$ game cho bạn. Một đánh giá nhanh giúp người chơi khác tìm thấy nó.",
@@ -958,7 +958,7 @@
     "message": "Xem thêm"
   },
   "welcomeTitle": {
-    "message": "Free Game Claimer hoạt động thế nào",
+    "message": "Free Digital Content Claimer hoạt động thế nào",
     "description": "Title of the welcome card at the top of the popup, shown to fresh installs."
   },
   "welcomeText": {

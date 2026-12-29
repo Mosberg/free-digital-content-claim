@@ -9,7 +9,7 @@ declare module "wxt/browser" {
     /**
      * See https://developer.chrome.com/docs/extensions/reference/i18n/#method-getMessage
      */
-    escapeLt?: boolean
+    escapeLt?: boolean;
   }
 
   export interface WxtI18n extends I18n.Static {
@@ -73,9 +73,9 @@ declare module "wxt/browser" {
       options?: GetMessageOptions,
     ): string;
     /**
-     * Extension name in the browser's extension list and on the store pages. At most 45 characters (addons.mozilla.org limit). Keep "Free Game Claimer" and the store names in English.
+     * Extension name in the browser's extension list and on the store pages. At most 45 characters (addons.mozilla.org limit). Keep "Free Digital Content Claimer" and the store names in English.
      *
-     * "Free Game Claimer: Epic, Steam, GOG, Prime"
+     * "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
      */
     getMessage(
       messageName: "extName",
@@ -95,7 +95,7 @@ declare module "wxt/browser" {
     /**
      * Tooltip on the extension's toolbar button. The product name: keep it in English.
      *
-     * "Free Game Claimer"
+     * "Free Digital Content Claimer"
      */
     getMessage(
       messageName: "extActionTitle",
@@ -1396,9 +1396,9 @@ s checkout showed a price for a game the extension listed as free, so the extens
       options?: GetMessageOptions,
     ): string;
     /**
-     * Banner shown on Epic's page while a captcha waits for the user. Keep "Free Game Claimer" in English.
+     * Banner shown on Epic's page while a captcha waits for the user. Keep "Free Digital Content Claimer" in English.
      *
-     * "Free Game Claimer: solve the captcha and the claim will finish by itself."
+     * "Free Digital Content Claimer: solve the captcha and the claim will finish by itself."
      */
     getMessage(
       messageName: "captchaNotice",
@@ -1406,9 +1406,9 @@ s checkout showed a price for a game the extension listed as free, so the extens
       options?: GetMessageOptions,
     ): string;
     /**
-     * Banner shown on Epic's page while an age check or a security check waits for the user. Keep "Free Game Claimer" in English.
+     * Banner shown on Epic's page while an age check or a security check waits for the user. Keep "Free Digital Content Claimer" in English.
      *
-     * "Free Game Claimer: do what this page asks and the claim will finish by itself."
+     * "Free Digital Content Claimer: do what this page asks and the claim will finish by itself."
      */
     getMessage(
       messageName: "epicActionNotice",
@@ -1416,9 +1416,9 @@ s checkout showed a price for a game the extension listed as free, so the extens
       options?: GetMessageOptions,
     ): string;
     /**
-     * Banner shown on Epic's page after the user passed an age check, while the claim waits a few seconds to a few minutes for the extension's previous Epic claim. Tells the user not to click the page's Get button themselves. Keep "Free Game Claimer" in English.
+     * Banner shown on Epic's page after the user passed an age check, while the claim waits a few seconds to a few minutes for the extension's previous Epic claim. Tells the user not to click the page's Get button themselves. Keep "Free Digital Content Claimer" in English.
      *
-     * "Free Game Claimer: the claim goes on by itself. No need to click anything."
+     * "Free Digital Content Claimer: the claim goes on by itself. No need to click anything."
      */
     getMessage(
       messageName: "epicTurnNotice",
@@ -2006,9 +2006,9 @@ s checkout showed a price for a game the extension listed as free, so the extens
       options?: GetMessageOptions,
     ): string;
     /**
-     * Heading of a card above the tabs that asks for a store rating. Keep "Free Game Claimer" in English.
+     * Heading of a card above the tabs that asks for a store rating. Keep "Free Digital Content Claimer" in English.
      *
-     * "Enjoying Free Game Claimer?"
+     * "Enjoying Free Digital Content Claimer?"
      */
     getMessage(
       messageName: "reviewPromptTitle",
@@ -2188,7 +2188,7 @@ s checkout showed a price for a game the extension listed as free, so the extens
     /**
      * Title of the welcome card at the top of the popup, shown to fresh installs.
      *
-     * "How Free Game Claimer works"
+     * "How Free Digital Content Claimer works"
      */
     getMessage(
       messageName: "welcomeTitle",
@@ -2526,7 +2526,258 @@ s checkout showed a price for a game the extension listed as free, so the extens
       options?: GetMessageOptions,
     ): string;
     getMessage(
-      messageName: "@@extension_id" | "@@ui_locale" | "@@bidi_dir" | "@@bidi_reversed_dir" | "@@bidi_start_edge" | "@@bidi_end_edge" | "extName" | "extDescription" | "extActionTitle" | "catalogLocale" | "headerClaimedCount_one" | "headerClaimedCount_other" | "headerClaimingStatus" | "headerClaimingProgress" | "headerNextEpicGame" | "headerNextEpicGameTip" | "lastCheckJustNow" | "lastCheckToday" | "lastCheckEarlier" | "newGamesCount_one" | "newGamesCount_other" | "newGamesNone" | "lastCheckSummary" | "checkTimesSummary" | "nextCheckToday" | "nextCheckLater" | "nextCheckBrowserStart" | "nextCheckSoon" | "gameNewTag" | "sponsorPill" | "sponsorPillTooltip" | "tabsLabel" | "settingsTab" | "freeGamesTab" | "claimedTab" | "discoveryTab" | "discoverySources" | "discoverySearch" | "discoveryCategories" | "discoveryGames" | "discoveryAssets" | "discoveryNoResults" | "discoveryLicenseDetails" | "discoveryOfferUnknown" | "discoveryLicenseUnknown" | "discoveryStorageError" | "claimedEmpty" | "claimedSearchLabel" | "claimedSearchEmpty" | "claimedOlderNote" | "claimedExport" | "autoClaimSwitch" | "autoCheckSwitch" | "autoClaimPaused" | "claimNowButton" | "claimNowButtonBusy" | "checkNowButton" | "checkNowButtonBusy" | "listOnlySwitch" | "notifyNewGamesSwitch" | "freeGamesPageLink" | "notificationsRequestFailed" | "newGamesNoticeTitle_one" | "newGamesNoticeTitle_other" | "scheduleCheckLabel" | "scheduleAtLabel" | "scheduleFrequencyTooltip" | "scheduleHourTooltip" | "scheduleAnyTime" | "frequencyBrowserStart" | "frequencyHourly" | "frequencyEvery6Hours" | "frequencyEvery12Hours" | "frequencyDaily" | "storesLabel" | "loginLoggedIn" | "loginLoggedInTooltip" | "loginLogIn" | "signedOutNotice" | "epicSignOutHint" | "epicSignOutHintLink" | "loginSignedOutTooltip" | "loginUncheckedTooltip" | "primeNoMembership" | "primeNoMembershipTooltip" | "healthNetwork" | "healthChanged" | "healthCaptcha" | "healthAction" | "healthUnfinished" | "healthTooltip" | "healthOpenDetails" | "healthNetworkHelp" | "healthChangedHelp" | "healthCaptchaHelp" | "healthActionHelp" | "healthUnfinishedHelp" | "healthFabUnfinishedHelp" | "healthActionHelpListOnly" | "healthUnfinishedHelpListOnly" | "reportProblem" | "reportProblemFooter" | "dialogClose" | "healthEpicGetButtonMissing" | "healthEpicCheckoutUnfinished" | "healthNotFree" | "healthNotFreeHelp" | "healthEpicNotFree" | "healthEpicOrderUnchecked" | "healthEpicCaptcha" | "healthEpicGate" | "healthEpicSecurityCheck" | "healthFabSecurityCheck" | "healthFabActionHelp" | "healthFabActionHelpListOnly" | "healthPrimeLinkAccount" | "healthPrimeLinkHelp" | "healthFabTerms" | "healthFabTermsHelp" | "healthFabTermsHelpListOnly" | "healthOpenFab" | "steamMinRatingLabel" | "steamMinRatingTooltip" | "steamMinRatingAny" | "steamMinRatingOption" | "steamMinRatingCustom" | "steamRatingVeryPositive" | "steamRatingMostlyPositive" | "steamRatingMixed" | "steamRatingMostlyNegative" | "epicSales" | "epicAndroid" | "epicIos" | "fabAssets" | "fabLicense" | "fabLicenseProfessional" | "fabLicensePersonal" | "accessRequestFailed" | "captchaNotice" | "epicActionNotice" | "epicTurnNotice" | "captchaTabTitle" | "healthReportIfRepeats" | "healthReportIt" | "healthRetry" | "healthDismiss" | "indieGalaWheel" | "indieGalaLastPrize" | "indieGalaSteamKeyActivated" | "indieGalaSteamKeyOwned" | "siteAccessNotice" | "primeRegionalAccess" | "primeRegionalAccessButton" | "primeClaimOffersFor" | "primePickAtLeastOne" | "legacyEmailLabel" | "legacyEmailPlaceholder" | "legacyEmailInvalid" | "legacyEmailHint" | "gamesEmpty" | "gamesFilterEmpty" | "platformFilterLabel" | "comingNextTitle" | "gameHideButton" | "gameUnhideButton" | "hiddenTitle" | "hiddenTip" | "gameClaimedPrime" | "gameInLibrary" | "gameOpenButton" | "gameClaimButton" | "gameClaimStarted" | "gameFreeUntil" | "gameFreeFrom" | "gameDateRange" | "pendingTitle" | "pendingStore" | "pendingCopy" | "pendingCopied" | "pendingActivate" | "pendingTryAgain" | "pendingDismiss" | "pendingReasonSteamInvalid" | "pendingReasonSteamUsed" | "pendingReasonSteamRateLimited" | "pendingReasonSteamRegion" | "pendingReasonSteamNeedsBaseGame" | "pendingReasonSteamSignedOut" | "pendingReasonSteamFailed" | "pendingReasonSteamUnfinished" | "pendingReasonGiftNotShown" | "pendingReasonGiftPageNotOpened" | "pendingReasonGiftNoKey" | "pendingReasonNotSteamKey" | "pendingReasonKeyNotShown" | "pendingIndieGalaKeyNotRead" | "pendingOpenOnIndieGala" | "pendingAmazonCodeNotRead" | "pendingOpenOnAmazon" | "reviewPromptTitle" | "reviewPromptBody_one" | "reviewPromptBody_other" | "reviewPromptRate" | "promptNotNow" | "reviewPromptReport" | "sponsorCardTitle_one" | "sponsorCardTitle_other" | "sponsorCardBody" | "sponsorCardButton" | "footerContact" | "badgeUpdated" | "whatsNewTitle" | "whatsNewFabAssets" | "whatsNewHideGames" | "whatsNewDismiss" | "whatsNewGotIt" | "whatsNewReadMore" | "welcomeTitle" | "welcomeText" | "welcomeFirstClaimAt" | "welcomeFirstClaimTomorrow" | "welcomeFirstClaimSoon" | "welcomeFirstClaimRunning" | "welcomeAutoClaimOff" | "welcomeGotIt" | "welcomeHowItWorks" | "skipRulesTitle" | "skipRulesTip" | "skipRulesOn" | "skipRulesOff" | "skipAiDisclosed" | "skipMature" | "skipTagsLabel" | "skipTagHorror" | "skipTagAnime" | "skipTagVisualNovel" | "skipTagDatingSim" | "skipTagEarlyAccess" | "skipTagCasual" | "skipTagPuzzle" | "skipTagSimulation" | "skipTagStrategy" | "skipTagSports" | "skipTagRacing" | "skipTagShooter" | "skipTagSurvival" | "skipTagMmo" | "gameSkipped" | "skipReasonAi" | "skipReasonMature" | "skipReasonRating",
+      messageName:
+        | "@@extension_id"
+        | "@@ui_locale"
+        | "@@bidi_dir"
+        | "@@bidi_reversed_dir"
+        | "@@bidi_start_edge"
+        | "@@bidi_end_edge"
+        | "extName"
+        | "extDescription"
+        | "extActionTitle"
+        | "catalogLocale"
+        | "headerClaimedCount_one"
+        | "headerClaimedCount_other"
+        | "headerClaimingStatus"
+        | "headerClaimingProgress"
+        | "headerNextEpicGame"
+        | "headerNextEpicGameTip"
+        | "lastCheckJustNow"
+        | "lastCheckToday"
+        | "lastCheckEarlier"
+        | "newGamesCount_one"
+        | "newGamesCount_other"
+        | "newGamesNone"
+        | "lastCheckSummary"
+        | "checkTimesSummary"
+        | "nextCheckToday"
+        | "nextCheckLater"
+        | "nextCheckBrowserStart"
+        | "nextCheckSoon"
+        | "gameNewTag"
+        | "sponsorPill"
+        | "sponsorPillTooltip"
+        | "tabsLabel"
+        | "settingsTab"
+        | "freeGamesTab"
+        | "claimedTab"
+        | "discoveryTab"
+        | "discoverySources"
+        | "discoverySearch"
+        | "discoveryCategories"
+        | "discoveryGames"
+        | "discoveryAssets"
+        | "discoveryNoResults"
+        | "discoveryLicenseDetails"
+        | "discoveryOfferUnknown"
+        | "discoveryLicenseUnknown"
+        | "discoveryStorageError"
+        | "claimedEmpty"
+        | "claimedSearchLabel"
+        | "claimedSearchEmpty"
+        | "claimedOlderNote"
+        | "claimedExport"
+        | "autoClaimSwitch"
+        | "autoCheckSwitch"
+        | "autoClaimPaused"
+        | "claimNowButton"
+        | "claimNowButtonBusy"
+        | "checkNowButton"
+        | "checkNowButtonBusy"
+        | "listOnlySwitch"
+        | "notifyNewGamesSwitch"
+        | "freeGamesPageLink"
+        | "notificationsRequestFailed"
+        | "newGamesNoticeTitle_one"
+        | "newGamesNoticeTitle_other"
+        | "scheduleCheckLabel"
+        | "scheduleAtLabel"
+        | "scheduleFrequencyTooltip"
+        | "scheduleHourTooltip"
+        | "scheduleAnyTime"
+        | "frequencyBrowserStart"
+        | "frequencyHourly"
+        | "frequencyEvery6Hours"
+        | "frequencyEvery12Hours"
+        | "frequencyDaily"
+        | "storesLabel"
+        | "loginLoggedIn"
+        | "loginLoggedInTooltip"
+        | "loginLogIn"
+        | "signedOutNotice"
+        | "epicSignOutHint"
+        | "epicSignOutHintLink"
+        | "loginSignedOutTooltip"
+        | "loginUncheckedTooltip"
+        | "primeNoMembership"
+        | "primeNoMembershipTooltip"
+        | "healthNetwork"
+        | "healthChanged"
+        | "healthCaptcha"
+        | "healthAction"
+        | "healthUnfinished"
+        | "healthTooltip"
+        | "healthOpenDetails"
+        | "healthNetworkHelp"
+        | "healthChangedHelp"
+        | "healthCaptchaHelp"
+        | "healthActionHelp"
+        | "healthUnfinishedHelp"
+        | "healthFabUnfinishedHelp"
+        | "healthActionHelpListOnly"
+        | "healthUnfinishedHelpListOnly"
+        | "reportProblem"
+        | "reportProblemFooter"
+        | "dialogClose"
+        | "healthEpicGetButtonMissing"
+        | "healthEpicCheckoutUnfinished"
+        | "healthNotFree"
+        | "healthNotFreeHelp"
+        | "healthEpicNotFree"
+        | "healthEpicOrderUnchecked"
+        | "healthEpicCaptcha"
+        | "healthEpicGate"
+        | "healthEpicSecurityCheck"
+        | "healthFabSecurityCheck"
+        | "healthFabActionHelp"
+        | "healthFabActionHelpListOnly"
+        | "healthPrimeLinkAccount"
+        | "healthPrimeLinkHelp"
+        | "healthFabTerms"
+        | "healthFabTermsHelp"
+        | "healthFabTermsHelpListOnly"
+        | "healthOpenFab"
+        | "steamMinRatingLabel"
+        | "steamMinRatingTooltip"
+        | "steamMinRatingAny"
+        | "steamMinRatingOption"
+        | "steamMinRatingCustom"
+        | "steamRatingVeryPositive"
+        | "steamRatingMostlyPositive"
+        | "steamRatingMixed"
+        | "steamRatingMostlyNegative"
+        | "epicSales"
+        | "epicAndroid"
+        | "epicIos"
+        | "fabAssets"
+        | "fabLicense"
+        | "fabLicenseProfessional"
+        | "fabLicensePersonal"
+        | "accessRequestFailed"
+        | "captchaNotice"
+        | "epicActionNotice"
+        | "epicTurnNotice"
+        | "captchaTabTitle"
+        | "healthReportIfRepeats"
+        | "healthReportIt"
+        | "healthRetry"
+        | "healthDismiss"
+        | "indieGalaWheel"
+        | "indieGalaLastPrize"
+        | "indieGalaSteamKeyActivated"
+        | "indieGalaSteamKeyOwned"
+        | "siteAccessNotice"
+        | "primeRegionalAccess"
+        | "primeRegionalAccessButton"
+        | "primeClaimOffersFor"
+        | "primePickAtLeastOne"
+        | "legacyEmailLabel"
+        | "legacyEmailPlaceholder"
+        | "legacyEmailInvalid"
+        | "legacyEmailHint"
+        | "gamesEmpty"
+        | "gamesFilterEmpty"
+        | "platformFilterLabel"
+        | "comingNextTitle"
+        | "gameHideButton"
+        | "gameUnhideButton"
+        | "hiddenTitle"
+        | "hiddenTip"
+        | "gameClaimedPrime"
+        | "gameInLibrary"
+        | "gameOpenButton"
+        | "gameClaimButton"
+        | "gameClaimStarted"
+        | "gameFreeUntil"
+        | "gameFreeFrom"
+        | "gameDateRange"
+        | "pendingTitle"
+        | "pendingStore"
+        | "pendingCopy"
+        | "pendingCopied"
+        | "pendingActivate"
+        | "pendingTryAgain"
+        | "pendingDismiss"
+        | "pendingReasonSteamInvalid"
+        | "pendingReasonSteamUsed"
+        | "pendingReasonSteamRateLimited"
+        | "pendingReasonSteamRegion"
+        | "pendingReasonSteamNeedsBaseGame"
+        | "pendingReasonSteamSignedOut"
+        | "pendingReasonSteamFailed"
+        | "pendingReasonSteamUnfinished"
+        | "pendingReasonGiftNotShown"
+        | "pendingReasonGiftPageNotOpened"
+        | "pendingReasonGiftNoKey"
+        | "pendingReasonNotSteamKey"
+        | "pendingReasonKeyNotShown"
+        | "pendingIndieGalaKeyNotRead"
+        | "pendingOpenOnIndieGala"
+        | "pendingAmazonCodeNotRead"
+        | "pendingOpenOnAmazon"
+        | "reviewPromptTitle"
+        | "reviewPromptBody_one"
+        | "reviewPromptBody_other"
+        | "reviewPromptRate"
+        | "promptNotNow"
+        | "reviewPromptReport"
+        | "sponsorCardTitle_one"
+        | "sponsorCardTitle_other"
+        | "sponsorCardBody"
+        | "sponsorCardButton"
+        | "footerContact"
+        | "badgeUpdated"
+        | "whatsNewTitle"
+        | "whatsNewFabAssets"
+        | "whatsNewHideGames"
+        | "whatsNewDismiss"
+        | "whatsNewGotIt"
+        | "whatsNewReadMore"
+        | "welcomeTitle"
+        | "welcomeText"
+        | "welcomeFirstClaimAt"
+        | "welcomeFirstClaimTomorrow"
+        | "welcomeFirstClaimSoon"
+        | "welcomeFirstClaimRunning"
+        | "welcomeAutoClaimOff"
+        | "welcomeGotIt"
+        | "welcomeHowItWorks"
+        | "skipRulesTitle"
+        | "skipRulesTip"
+        | "skipRulesOn"
+        | "skipRulesOff"
+        | "skipAiDisclosed"
+        | "skipMature"
+        | "skipTagsLabel"
+        | "skipTagHorror"
+        | "skipTagAnime"
+        | "skipTagVisualNovel"
+        | "skipTagDatingSim"
+        | "skipTagEarlyAccess"
+        | "skipTagCasual"
+        | "skipTagPuzzle"
+        | "skipTagSimulation"
+        | "skipTagStrategy"
+        | "skipTagSports"
+        | "skipTagRacing"
+        | "skipTagShooter"
+        | "skipTagSurvival"
+        | "skipTagMmo"
+        | "gameSkipped"
+        | "skipReasonAi"
+        | "skipReasonMature"
+        | "skipReasonRating",
       substitutions?: string | string[],
       options?: GetMessageOptions,
     ): string;

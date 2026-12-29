@@ -139,7 +139,7 @@ that isn't a store among the store filters.
   trigger). Existing users have no key, so they never see it.
 - New component `WelcomeCard.tsx` in the existing `prompt-card` style (flat, see section 5).
   Content (English; wording may be tightened):
-  - Title: "How Free Game Claimer works"
+  - Title: "How Free Digital Content Claimer works"
   - Text: "It claims free games with the store accounts you're signed in to in this browser. If
     you're signed in already, there's nothing to do."
   - Status line: "First claim at 14:35" while waiting (from `firstClaimAt`, local time, `HH:MM`

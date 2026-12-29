@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Claim game gratis otomatis dari Epic Games Store, Steam, GOG, IndieGala, dan Prime Gaming. Cukup tetap login."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "id"
@@ -599,13 +599,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: selesaikan captcha dan claim akan selesai sendiri."
+    "message": "Free Digital Content Claimer: selesaikan captcha dan claim akan selesai sendiri."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: lakukan yang diminta halaman ini dan claim akan selesai sendiri."
+    "message": "Free Digital Content Claimer: lakukan yang diminta halaman ini dan claim akan selesai sendiri."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: claim akan lanjut sendiri. Tidak perlu klik apa pun."
+    "message": "Free Digital Content Claimer: claim akan lanjut sendiri. Tidak perlu klik apa pun."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -867,7 +867,7 @@
     "message": "Buka di Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Suka Free Game Claimer?"
+    "message": "Suka Free Digital Content Claimer?"
   },
   "reviewPromptBody_one": {
     "message": "Sudah claim $COUNT$ game untukmu. Rating cepat membantu player lain menemukannya.",
@@ -957,7 +957,7 @@
     "message": "Selengkapnya"
   },
   "welcomeTitle": {
-    "message": "Cara kerja Free Game Claimer"
+    "message": "Cara kerja Free Digital Content Claimer"
   },
   "welcomeText": {
     "message": "Extension ini claim game gratis dengan akun store yang sudah kamu login di browser ini. Kalau sudah login, tidak ada yang perlu dilakukan."

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude Code when working in the **Free Game Claimer** repository.
+Guidance for Claude Code when working in the **Free Digital Content Claimer** repository.
 
 ## Overview
 
@@ -28,22 +28,22 @@ These mirror `SECURITY.md` and `README.md` — never regress them:
 
 ## Commands (run inside `wxt-dev-wxt/`)
 
-| Task | Command |
-| :--- | :--- |
-| Install deps | `npm install` |
-| Dev (Chrome / Firefox) | `npm run dev` / `npm run dev:firefox` |
-| Build (Chrome / Firefox) | `npm run build` / `npm run build:firefox` |
-| Safari app | `npm run safari-app` (requires Xcode; see [docs/safari.md](docs/safari.md)) |
-| Type-check | `npm run compile` (`tsc --noEmit`) — **must stay at 0 errors** |
-| Unit tests | `npm test` (Vitest; `npm run test:watch` for watch mode) |
-| Offline claims | `npm run offline-claims` (after `npm run build`; optional store arg: `epic`, `steam`, `gog`, `indieGala`, `prime`; Epic's paid order takes ~2 min) |
-| Release checks | `npm run release-check` (after both builds; needs network, Chromium, Firefox; see `RELEASING.md`) |
-| Live store canary | `npm run canary` (needs network + Chromium; opens a visible browser) |
+| Task                      | Command                                                                                                                                                                                       |
+| :------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Install deps              | `npm install`                                                                                                                                                                                 |
+| Dev (Chrome / Firefox)    | `npm run dev` / `npm run dev:firefox`                                                                                                                                                         |
+| Build (Chrome / Firefox)  | `npm run build` / `npm run build:firefox`                                                                                                                                                     |
+| Safari app                | `npm run safari-app` (requires Xcode; see [docs/safari.md](docs/safari.md))                                                                                                                   |
+| Type-check                | `npm run compile` (`tsc --noEmit`) — **must stay at 0 errors**                                                                                                                                |
+| Unit tests                | `npm test` (Vitest; `npm run test:watch` for watch mode)                                                                                                                                      |
+| Offline claims            | `npm run offline-claims` (after `npm run build`; optional store arg: `epic`, `steam`, `gog`, `indieGala`, `prime`; Epic's paid order takes ~2 min)                                            |
+| Release checks            | `npm run release-check` (after both builds; needs network, Chromium, Firefox; see `RELEASING.md`)                                                                                             |
+| Live store canary         | `npm run canary` (needs network + Chromium; opens a visible browser)                                                                                                                          |
 | Live claim (release gate) | `npm run live-claim` (plain Chrome on `~/.fgc-test/chrome-profile`, no debugger; prints `live-claim: PASS <version> build <hash>` required by `release-gate.yml` via `release/buildHash.mjs`) |
-| Unattended claim | `npm run unattended-claim -- --profile <dir> --loaded <dir>` (after `npm run build`; plain Chrome on signed-in test profile; replaces `--loaded`) |
-| Capture build | `npm run build:capture` (`dist/chrome-mv3-capture`; saves free/stalled checkouts without ordering for `entrypoints/tests/fixtures/epic-checkout/`) |
-| Package zip | `npm run zip` / `npm run zip:firefox` |
-| Store images | `npm run store-images` (all languages, or `-- pl it`; see `store-assets/README.md`) |
+| Unattended claim          | `npm run unattended-claim -- --profile <dir> --loaded <dir>` (after `npm run build`; plain Chrome on signed-in test profile; replaces `--loaded`)                                             |
+| Capture build             | `npm run build:capture` (`dist/chrome-mv3-capture`; saves free/stalled checkouts without ordering for `entrypoints/tests/fixtures/epic-checkout/`)                                            |
+| Package zip               | `npm run zip` / `npm run zip:firefox`                                                                                                                                                         |
+| Store images              | `npm run store-images` (all languages, or `-- pl it`; see `store-assets/README.md`)                                                                                                           |
 
 > **Repo-root CI script tests:** `node --test .github/scripts/*.test.mjs` (runs in `checks.yml`).
 

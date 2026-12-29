@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Samodejno prevzema brezplačne igre v Epic Games Store, Steam, GOG, IndieGala in Prime Gaming."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "sl"
@@ -653,13 +653,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: rešite captcho in prevzem se bo končal sam."
+    "message": "Free Digital Content Claimer: rešite captcho in prevzem se bo končal sam."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: naredite, kar zahteva ta stran, in prevzem se bo končal sam."
+    "message": "Free Digital Content Claimer: naredite, kar zahteva ta stran, in prevzem se bo končal sam."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: prevzem se bo nadaljeval sam. Ničesar vam ni treba klikniti."
+    "message": "Free Digital Content Claimer: prevzem se bo nadaljeval sam. Ničesar vam ni treba klikniti."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -921,7 +921,7 @@
     "message": "Odpri na Amazonu"
   },
   "reviewPromptTitle": {
-    "message": "Vam je Free Game Claimer všeč?"
+    "message": "Vam je Free Digital Content Claimer všeč?"
   },
   "reviewPromptBody_one": {
     "message": "Razširitev je za vas prevzela že $COUNT$ igro. Hitra ocena pomaga drugim igralcem, da jo najdejo.",
@@ -1047,7 +1047,7 @@
     "message": "Več o tem"
   },
   "welcomeTitle": {
-    "message": "Kako deluje Free Game Claimer"
+    "message": "Kako deluje Free Digital Content Claimer"
   },
   "welcomeText": {
     "message": "Brezplačne igre prevzema z računi trgovin, v katere ste prijavljeni v tem brskalniku. Če ste že prijavljeni, vam ni treba storiti ničesar."

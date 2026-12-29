@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Riscatta in automatico i giochi gratuiti di Epic Games Store, Steam, GOG, IndieGala e Prime Gaming. Basta restare connesso."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "it"
@@ -600,13 +600,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: risolvi il captcha e il riscatto si completerà da solo."
+    "message": "Free Digital Content Claimer: risolvi il captcha e il riscatto si completerà da solo."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: fai quello che chiede questa pagina e il riscatto si completerà da solo."
+    "message": "Free Digital Content Claimer: fai quello che chiede questa pagina e il riscatto si completerà da solo."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: il riscatto riprenderà da solo. Non serve cliccare nulla."
+    "message": "Free Digital Content Claimer: il riscatto riprenderà da solo. Non serve cliccare nulla."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -868,7 +868,7 @@
     "message": "Apri su Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Ti piace Free Game Claimer?"
+    "message": "Ti piace Free Digital Content Claimer?"
   },
   "reviewPromptBody_one": {
     "message": "Ha riscattato $COUNT$ gioco per te. Una valutazione veloce aiuta altri giocatori a scoprire l'estensione.",
@@ -958,7 +958,7 @@
     "message": "Scopri di più"
   },
   "welcomeTitle": {
-    "message": "Come funziona Free Game Claimer"
+    "message": "Come funziona Free Digital Content Claimer"
   },
   "welcomeText": {
     "message": "Riscatta i giochi gratuiti con gli account degli store a cui sei connesso in questo browser. Se lo sei già, non devi fare nulla."

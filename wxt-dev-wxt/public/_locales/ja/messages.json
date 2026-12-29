@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Epic Games Store、Steam、GOG、IndieGala、Prime Gaming の無料ゲームを自動で入手。ログインしておくだけ。"
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "ja"
@@ -599,13 +599,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: CAPTCHA を解決すると、入手は自動で完了します。"
+    "message": "Free Digital Content Claimer: CAPTCHA を解決すると、入手は自動で完了します。"
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: このページの指示に従うと、入手は自動で完了します。"
+    "message": "Free Digital Content Claimer: このページの指示に従うと、入手は自動で完了します。"
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: 入手は自動で続きます。何もクリックする必要はありません。"
+    "message": "Free Digital Content Claimer: 入手は自動で続きます。何もクリックする必要はありません。"
   },
   "captchaTabTitle": {
     "message": "CAPTCHA"
@@ -867,7 +867,7 @@
     "message": "Amazon で開く"
   },
   "reviewPromptTitle": {
-    "message": "Free Game Claimer を気に入っていただけましたか？"
+    "message": "Free Digital Content Claimer を気に入っていただけましたか？"
   },
   "reviewPromptBody_one": {
     "message": "$COUNT$ 本のゲームを入手しました。評価をいただけると、ほかのプレイヤーが見つけやすくなります。",
@@ -957,7 +957,7 @@
     "message": "続きを読む"
   },
   "welcomeTitle": {
-    "message": "Free Game Claimer の使い方"
+    "message": "Free Digital Content Claimer の使い方"
   },
   "welcomeText": {
     "message": "このブラウザでログインしているストアアカウントで無料ゲームを入手します。すでにログインしていれば、何もする必要はありません。"

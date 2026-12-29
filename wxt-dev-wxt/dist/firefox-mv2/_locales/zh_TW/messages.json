@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer：Epic、Steam、GOG、Prime"
+    "message": "Free Digital Content Claimer：Epic、Steam、GOG、Prime"
   },
   "extDescription": {
     "message": "自動領取 Epic Games Store、Steam、GOG、IndieGala 和 Prime Gaming 的免費遊戲。保持登入即可。"
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "zh_TW"
@@ -600,13 +600,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer：完成驗證碼後，領取會自動完成。"
+    "message": "Free Digital Content Claimer：完成驗證碼後，領取會自動完成。"
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer：依此頁面的要求完成後，領取會自動完成。"
+    "message": "Free Digital Content Claimer：依此頁面的要求完成後，領取會自動完成。"
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer：領取會自動繼續，不需要按任何按鈕。"
+    "message": "Free Digital Content Claimer：領取會自動繼續，不需要按任何按鈕。"
   },
   "captchaTabTitle": {
     "message": "驗證碼"
@@ -868,7 +868,7 @@
     "message": "在 Amazon 開啟"
   },
   "reviewPromptTitle": {
-    "message": "喜歡 Free Game Claimer 嗎？"
+    "message": "喜歡 Free Digital Content Claimer 嗎？"
   },
   "reviewPromptBody_one": {
     "message": "它已為你領取了 $COUNT$ 款遊戲。花幾秒評個分，能幫其他玩家找到它。",
@@ -958,7 +958,7 @@
     "message": "了解詳情"
   },
   "welcomeTitle": {
-    "message": "Free Game Claimer 如何運作",
+    "message": "Free Digital Content Claimer 如何運作",
     "description": "Title of the welcome card at the top of the popup, shown to fresh installs."
   },
   "welcomeText": {

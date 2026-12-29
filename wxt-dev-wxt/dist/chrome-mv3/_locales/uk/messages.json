@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Сам забирає безплатні ігри з Epic Games Store, Steam, GOG, IndieGala та Prime Gaming. Просто не виходьте з акаунтів."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "uk"
@@ -653,13 +653,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: розв’яжіть капчу, і отримання гри завершиться саме."
+    "message": "Free Digital Content Claimer: розв’яжіть капчу, і отримання гри завершиться саме."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: виконайте те, що просить ця сторінка, і отримання гри завершиться саме."
+    "message": "Free Digital Content Claimer: виконайте те, що просить ця сторінка, і отримання гри завершиться саме."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: отримання гри продовжиться саме. Нічого натискати не потрібно."
+    "message": "Free Digital Content Claimer: отримання гри продовжиться саме. Нічого натискати не потрібно."
   },
   "captchaTabTitle": {
     "message": "Капча"
@@ -921,7 +921,7 @@
     "message": "Відкрити Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Подобається Free Game Claimer?"
+    "message": "Подобається Free Digital Content Claimer?"
   },
   "reviewPromptBody_one": {
     "message": "Розширення отримало для вас $COUNT$ гру. Ваша оцінка допоможе іншим гравцям знайти його.",
@@ -1047,7 +1047,7 @@
     "message": "Докладніше"
   },
   "welcomeTitle": {
-    "message": "Як працює Free Game Claimer"
+    "message": "Як працює Free Digital Content Claimer"
   },
   "welcomeText": {
     "message": "Розширення забирає безплатні ігри на акаунти магазинів, у які ви ввійшли в цьому браузері. Якщо вхід уже виконано, робити нічого не потрібно."

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "รับเกมฟรีจาก Epic Games Store, Steam, GOG, IndieGala และ Prime Gaming ให้อัตโนมัติ เพียงล็อกอินค้างไว้"
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "th"
@@ -599,13 +599,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: แก้ CAPTCHA แล้วการรับเกมจะเสร็จเอง"
+    "message": "Free Digital Content Claimer: แก้ CAPTCHA แล้วการรับเกมจะเสร็จเอง"
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: ทำตามที่หน้านี้ขอ แล้วการรับเกมจะเสร็จเอง"
+    "message": "Free Digital Content Claimer: ทำตามที่หน้านี้ขอ แล้วการรับเกมจะเสร็จเอง"
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: ระบบจะรับเกมต่อเอง ไม่ต้องคลิกอะไร"
+    "message": "Free Digital Content Claimer: ระบบจะรับเกมต่อเอง ไม่ต้องคลิกอะไร"
   },
   "captchaTabTitle": {
     "message": "CAPTCHA"
@@ -867,7 +867,7 @@
     "message": "เปิดบน Amazon"
   },
   "reviewPromptTitle": {
-    "message": "ชอบ Free Game Claimer ไหม"
+    "message": "ชอบ Free Digital Content Claimer ไหม"
   },
   "reviewPromptBody_one": {
     "message": "รับเกมให้คุณแล้ว $COUNT$ เกม ช่วยให้คะแนนสั้น ๆ เพื่อให้ผู้เล่นคนอื่นหาเจอได้ง่ายขึ้น",
@@ -957,7 +957,7 @@
     "message": "อ่านเพิ่มเติม"
   },
   "welcomeTitle": {
-    "message": "Free Game Claimer ทำงานอย่างไร"
+    "message": "Free Digital Content Claimer ทำงานอย่างไร"
   },
   "welcomeText": {
     "message": "รับเกมฟรีด้วยบัญชีร้านค้าที่คุณเข้าสู่ระบบไว้ในเบราว์เซอร์นี้ หากเข้าสู่ระบบอยู่แล้ว ก็ไม่ต้องทำอะไร"

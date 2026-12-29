@@ -1,4 +1,4 @@
-/* Free Game Claimer popup. Dark in every OS theme: one bold element (the
+/* Free Digital Content Claimer popup. Dark in every OS theme: one bold element (the
    header with the Donate button), then quiet, left-aligned groups. Chrome caps a
    popup at 600 px, so the Settings tab with a prompt card has to fit in that. */
 
@@ -41,7 +41,12 @@ body {
   width: 360px;
   margin: 0;
   overflow-x: hidden;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   font-size: 13px;
   line-height: 1.4;
   color: var(--text);

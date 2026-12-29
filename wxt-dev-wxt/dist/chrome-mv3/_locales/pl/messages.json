@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Automatycznie odbieraj darmowe gry z Epic Games Store, Steam, GOG, IndieGala i Prime Gaming. Wystarczy się zalogować."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "pl"
@@ -654,13 +654,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: rozwiąż captchę, a odbieranie zakończy się samo."
+    "message": "Free Digital Content Claimer: rozwiąż captchę, a odbieranie zakończy się samo."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: zrób to, o co prosi ta strona, a odbieranie zakończy się samo."
+    "message": "Free Digital Content Claimer: zrób to, o co prosi ta strona, a odbieranie zakończy się samo."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: odbieranie ruszy samo. Nie trzeba niczego klikać."
+    "message": "Free Digital Content Claimer: odbieranie ruszy samo. Nie trzeba niczego klikać."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -922,7 +922,7 @@
     "message": "Otwórz na Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Podoba Ci się Free Game Claimer?"
+    "message": "Podoba Ci się Free Digital Content Claimer?"
   },
   "reviewPromptBody_one": {
     "message": "Odebrano dla Ciebie $COUNT$ grę. Krótka ocena pomoże innym graczom znaleźć to rozszerzenie.",
@@ -1048,7 +1048,7 @@
     "message": "Czytaj więcej"
   },
   "welcomeTitle": {
-    "message": "Jak działa Free Game Claimer"
+    "message": "Jak działa Free Digital Content Claimer"
   },
   "welcomeText": {
     "message": "Rozszerzenie odbiera darmowe gry na konta sklepów, na które logujesz się w tej przeglądarce. Jeśli konta są już zalogowane, nie musisz nic robić."

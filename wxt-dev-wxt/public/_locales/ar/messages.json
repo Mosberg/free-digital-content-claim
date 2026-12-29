@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "احصل تلقائيًا على الألعاب المجانية من Epic Games Store وSteam وGOG وIndieGala وPrime Gaming. كل ما عليك هو البقاء مسجلًا للدخول."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "Free Digital Content Claimer"
   },
   "catalogLocale": {
     "message": "ar"
@@ -707,13 +707,13 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: حل الكابتشا وسيكتمل الحصول من تلقاء نفسه."
+    "message": "Free Digital Content Claimer: حل الكابتشا وسيكتمل الحصول من تلقاء نفسه."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: افعل ما تطلبه هذه الصفحة وسيكتمل الحصول من تلقاء نفسه."
+    "message": "Free Digital Content Claimer: افعل ما تطلبه هذه الصفحة وسيكتمل الحصول من تلقاء نفسه."
   },
   "epicTurnNotice": {
-    "message": "Free Game Claimer: سيُستأنف الحصول من تلقاء نفسه. لا داعي للنقر على أي شيء."
+    "message": "Free Digital Content Claimer: سيُستأنف الحصول من تلقاء نفسه. لا داعي للنقر على أي شيء."
   },
   "captchaTabTitle": {
     "message": "كابتشا"
@@ -975,7 +975,7 @@
     "message": "افتح على Amazon"
   },
   "reviewPromptTitle": {
-    "message": "هل تستمتع بـ Free Game Claimer؟"
+    "message": "هل تستمتع بـ Free Digital Content Claimer؟"
   },
   "reviewPromptBody_one": {
     "message": "حصلت لك على $COUNT$ لعبة. تقييم سريع يساعد لاعبين آخرين على العثور عليه.",
@@ -1137,7 +1137,7 @@
     "message": "اقرأ المزيد"
   },
   "welcomeTitle": {
-    "message": "كيف يعمل Free Game Claimer"
+    "message": "كيف يعمل Free Digital Content Claimer"
   },
   "welcomeText": {
     "message": "يحصل على الألعاب المجانية باستخدام حسابات المتاجر التي سجلت الدخول إليها في هذا المتصفح. إذا كنت مسجلًا للدخول بالفعل، فلا شيء عليك فعله."

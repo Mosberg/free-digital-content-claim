@@ -1,4 +1,4 @@
-# Free Game Claimer - Integration Plan
+# Free Digital Content Claimer - Integration Plan
 
 ## Goal
 
@@ -188,15 +188,15 @@ Exit criteria: provider setup and cards are understandable with no hover; deskto
 
 ## Verification matrix
 
-| Change | Compile | Unit | Build Chrome/Firefox | Offline | Canary | Release |
-|---|---:|---:|---:|---:|---:|---:|
-| Provider pure helper/data model | yes | yes | yes | no | no | optional |
-| Popup/provider UI | yes | yes | yes | no | no | yes |
-| Host/access change | yes | yes | yes | yes | yes | yes |
-| Discovery provider | yes | yes | yes | yes | yes | yes |
-| Asset provider | yes | yes | yes | optional | yes | yes |
-| Claim automation | yes | yes | yes | required | required | required |
-| Live store claim | yes | yes | yes | required | required | live isolated only |
+| Change                          | Compile | Unit | Build Chrome/Firefox |  Offline |   Canary |            Release |
+| ------------------------------- | ------: | ---: | -------------------: | -------: | -------: | -----------------: |
+| Provider pure helper/data model |     yes |  yes |                  yes |       no |       no |           optional |
+| Popup/provider UI               |     yes |  yes |                  yes |       no |       no |                yes |
+| Host/access change              |     yes |  yes |                  yes |      yes |      yes |                yes |
+| Discovery provider              |     yes |  yes |                  yes |      yes |      yes |                yes |
+| Asset provider                  |     yes |  yes |                  yes | optional |      yes |                yes |
+| Claim automation                |     yes |  yes |                  yes | required | required |           required |
+| Live store claim                |     yes |  yes |                  yes | required | required | live isolated only |
 
 ## Sequencing rules
 
