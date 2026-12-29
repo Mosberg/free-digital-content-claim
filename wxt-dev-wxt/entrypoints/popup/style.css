@@ -38,7 +38,7 @@
 
 /* On body, not :root: Chrome gives extension pages its own body font (75%, system-ui). */
 body {
-  width: 360px;
+  inline-size: 360px;
   margin: 0;
   overflow-x: hidden;
   font-family:
@@ -60,18 +60,18 @@ body {
    scrollbar, e.g. on macOS with a mouse, covered the right 15 px. A scrollbar on
    this box sits inside the 360 px instead. Both browsers cap a popup at 600 px. */
 #root {
-  max-height: 600px;
+  max-block-size: 600px;
   overflow-x: hidden;
   overflow-y: auto;
 }
 
 /* Firefox for Android and Safari on iPhone (main.tsx sets the class): fill the screen, scroll the page. */
 .phone body {
-  width: auto;
+  inline-size: auto;
 }
 
 .phone #root {
-  max-height: none;
+  max-block-size: none;
 }
 
 h1,
@@ -104,8 +104,8 @@ input {
 select,
 input[type="email"],
 input[type="search"] {
-  min-width: 0;
-  height: 28px;
+  min-inline-size: 0;
+  block-size: 28px;
   padding: 0 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -131,18 +131,18 @@ select {
   gap: 10px;
   padding: 8px 12px;
   background: var(--header);
-  border-bottom: 1px solid var(--line);
+  border-block-end: 1px solid var(--line);
 }
 
 .app-logo {
   flex: none;
-  width: 32px;
-  height: 32px;
+  inline-size: 32px;
+  block-size: 32px;
 }
 
 .app-title {
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .app-title h1 {
@@ -156,7 +156,7 @@ select {
   flex-wrap: wrap;
   /* Spacing, not a separator character, sets the run's status apart from the claimed count. */
   column-gap: 10px;
-  min-height: 1.4em;
+  min-block-size: 1.4em;
   color: var(--muted);
   font-size: 12px;
 }
@@ -211,14 +211,14 @@ select {
 
 .tabs {
   display: flex;
-  border-bottom: 1px solid var(--line);
+  border-block-end: 1px solid var(--line);
 }
 
 .tabs button {
   flex: 1;
   padding: 9px 0 7px;
   border: none;
-  border-bottom: 2px solid transparent;
+  border-block-end: 2px solid transparent;
   background: none;
   color: var(--muted);
   font-weight: 500;
@@ -231,7 +231,7 @@ select {
 
 .tabs button.active {
   color: var(--brand);
-  border-bottom-color: var(--brand);
+  border-block-end-color: var(--brand);
   font-weight: 600;
 }
 
@@ -250,7 +250,7 @@ select {
 }
 
 .discovery-view .group h2 {
-  margin-bottom: 8px;
+  margin-block-end: 8px;
   font-size: 13px;
 }
 
@@ -261,7 +261,7 @@ select {
 }
 
 .discovery-search {
-  width: 100%;
+  inline-size: 100%;
 }
 
 .discovery-categories {
@@ -327,17 +327,17 @@ select {
 }
 
 .discovery-item p {
-  margin-top: 4px;
+  margin-block-start: 4px;
 }
 
 .discovery-item-meta {
-  margin-top: 6px;
+  margin-block-start: 6px;
 }
 
 /* ---------- Buttons ---------- */
 
 .btn {
-  height: 30px;
+  block-size: 30px;
   padding: 0 12px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -404,7 +404,7 @@ select {
 
 .switch-label {
   flex: 1;
-  min-width: max-content;
+  min-inline-size: max-content;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -458,14 +458,14 @@ select {
 
   .schedule-pair select {
     flex: 1 1 auto;
-    min-width: 8.5em;
+    min-inline-size: 8.5em;
     field-sizing: content;
   }
 }
 
 .claim-now {
   flex: none;
-  height: 28px;
+  block-size: 28px;
 }
 
 /* The row anchors ListOnlySwitch's info tip, and NotifySwitch's failed-request warning wraps
@@ -501,11 +501,11 @@ select {
 .info-tip__text {
   display: none;
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   z-index: 10;
-  margin-top: 4px;
+  margin-block-start: 4px;
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -530,8 +530,8 @@ select {
 .switch {
   flex: none;
   position: relative;
-  width: 34px;
-  height: 20px;
+  inline-size: 34px;
+  block-size: 20px;
   margin: 0;
   border-radius: 999px;
   background: var(--line);
@@ -543,10 +543,10 @@ select {
 .switch::after {
   content: "";
   position: absolute;
-  top: 2px;
+  inset-block-start: 2px;
   inset-inline-start: 2px;
-  width: 16px;
-  height: 16px;
+  inline-size: 16px;
+  block-size: 16px;
   border-radius: 50%;
   background: #fff;
   transition: transform 0.15s;
@@ -574,15 +574,15 @@ select {
 }
 
 .platform-group + .platform-group {
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--line);
 }
 
 .check-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 22px;
+  min-block-size: 22px;
 }
 
 /* A store's row: when its status labels don't fit beside the name, they
@@ -594,8 +594,8 @@ select {
 
 .check-row input[type="checkbox"] {
   flex: none;
-  width: 15px;
-  height: 15px;
+  inline-size: 15px;
+  block-size: 15px;
   margin: 0;
   accent-color: var(--brand);
   cursor: pointer;
@@ -603,12 +603,12 @@ select {
 
 .check-row label {
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
   cursor: pointer;
 }
 
 .platform-group > .check-row label {
-  min-width: max-content;
+  min-inline-size: max-content;
   font-weight: 600;
 }
 
@@ -638,7 +638,7 @@ select {
    to its own line instead of cutting the text. */
 .sub-row select {
   flex: 1 1 auto;
-  min-width: auto;
+  min-inline-size: auto;
 }
 
 .hint {
@@ -653,7 +653,7 @@ select {
 }
 
 .group .last-check {
-  margin-top: -4px;
+  margin-block-start: -4px;
 }
 
 .hint-warn {
@@ -664,7 +664,7 @@ select {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 22px;
+  min-block-size: 22px;
   list-style: none;
   cursor: pointer;
 }
@@ -676,7 +676,7 @@ select {
 /* The arrow of everything that folds, in a checkbox's width so labels under a store line up. */
 .fold-icon {
   flex: none;
-  width: 15px;
+  inline-size: 15px;
   margin-inline-end: 8px;
   color: var(--muted);
 }
@@ -706,7 +706,7 @@ html[dir="rtl"] .section-toggle[aria-expanded="true"] .fold-icon {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 8px;
+  margin-block-start: 8px;
 }
 
 .skip-tags {
@@ -716,7 +716,7 @@ html[dir="rtl"] .section-toggle[aria-expanded="true"] .fold-icon {
 }
 
 .skip-tags legend {
-  margin-bottom: 4px;
+  margin-block-end: 4px;
   padding: 0;
   color: var(--muted);
 }
@@ -824,8 +824,8 @@ button.health-status:hover {
 
 /* A store warning's explanation, opened from its button. */
 .health-dialog {
-  width: calc(100% - 32px);
-  max-width: 320px;
+  inline-size: calc(100% - 32px);
+  max-inline-size: 320px;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -852,7 +852,7 @@ button.health-status:hover {
 
 .health-dialog__title {
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
   margin: 0;
   color: var(--text);
   font-size: 14px;
@@ -864,8 +864,8 @@ button.health-status:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  inline-size: 28px;
+  block-size: 28px;
   margin: -6px -8px 0 0;
   padding: 0;
   border: none;
@@ -881,8 +881,8 @@ button.health-status:hover {
 }
 
 .health-dialog__close svg {
-  width: 14px;
-  height: 14px;
+  inline-size: 14px;
+  block-size: 14px;
 }
 
 .health-dialog__help {
@@ -917,9 +917,9 @@ button.health-status:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 0;
-  height: auto;
-  min-height: 30px;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 30px;
   padding: 5px 8px;
   text-align: center;
   text-decoration: none;
@@ -958,7 +958,7 @@ button.health-status:hover {
 /* On the first line when the text wraps. */
 .sign-in-notice__icon {
   flex: none;
-  margin-top: 2px;
+  margin-block-start: 2px;
 }
 
 .sign-in-notice a {
@@ -968,7 +968,7 @@ button.health-status:hover {
 
 .sign-in-notice__hint {
   display: block;
-  margin-top: 2px;
+  margin-block-start: 2px;
   color: var(--muted);
 }
 
@@ -983,13 +983,13 @@ button.health-status:hover {
 }
 
 .prompt-card h2 {
-  margin-bottom: 2px;
+  margin-block-end: 2px;
   font-size: 13px;
   font-weight: 650;
 }
 
 .prompt-card p {
-  margin-bottom: 9px;
+  margin-block-end: 9px;
   color: var(--muted);
 }
 
@@ -1068,7 +1068,7 @@ button.health-status:hover {
 }
 
 .whats-new-list li + li {
-  margin-top: 4px;
+  margin-block-start: 4px;
 }
 
 .whats-new-list li::marker {
@@ -1093,7 +1093,7 @@ button.health-status:hover {
 
 .chip {
   flex: none;
-  height: 24px;
+  block-size: 24px;
   padding: 0 6px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1127,7 +1127,7 @@ button.health-status:hover {
 }
 
 .game-card + .game-card {
-  border-top: 1px solid var(--line);
+  border-block-start: 1px solid var(--line);
 }
 
 .game-card:hover {
@@ -1165,7 +1165,7 @@ button.health-status:hover {
 .game-foot {
   flex-wrap: wrap;
   align-items: flex-end;
-  margin-top: auto;
+  margin-block-start: auto;
 }
 
 .game-state {
@@ -1178,8 +1178,8 @@ button.health-status:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: auto;
-  min-height: 28px;
+  block-size: auto;
+  min-block-size: 28px;
   padding: 3px 8px;
   color: var(--text);
   line-height: 1.2;
@@ -1191,8 +1191,8 @@ button.health-status:hover {
 
 .game-card img {
   flex: none;
-  width: 96px;
-  height: 54px;
+  inline-size: 96px;
+  block-size: 54px;
   border-radius: var(--radius-sm);
   object-fit: cover;
   background: var(--field);
@@ -1228,14 +1228,14 @@ button.health-status:hover {
 
 .game-body {
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 .game-title {
-  min-width: 0;
+  min-inline-size: 0;
   overflow-wrap: anywhere;
   font-weight: 650;
   line-height: 1.25;
@@ -1268,8 +1268,8 @@ button.health-status:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 24px;
+  inline-size: 28px;
+  block-size: 24px;
   margin: -4px -4px 0 0;
   padding: 0;
   border: none;
@@ -1284,8 +1284,8 @@ html[dir="rtl"] .game-hide {
 }
 
 .game-hide svg {
-  width: 15px;
-  height: 15px;
+  inline-size: 15px;
+  block-size: 15px;
 }
 
 .game-hide:hover {
@@ -1295,7 +1295,7 @@ html[dir="rtl"] .game-hide {
 
 /* Coming next and Hidden. */
 .folded-section {
-  margin-top: 10px;
+  margin-block-start: 10px;
 }
 
 .section-title {
@@ -1308,7 +1308,7 @@ html[dir="rtl"] .game-hide {
 .section-toggle {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  min-block-size: 24px;
   padding: 0;
   border: none;
   background: none;
@@ -1340,17 +1340,17 @@ html[dir="rtl"] .game-hide {
 }
 
 .claimed-month {
-  margin-top: 8px;
+  margin-block-start: 8px;
 }
 
 .claimed-card img {
-  width: 72px;
-  height: 40px;
+  inline-size: 72px;
+  block-size: 40px;
 }
 
 .claimed-search {
-  width: 100%;
-  margin-bottom: 8px;
+  inline-size: 100%;
+  margin-block-end: 8px;
 }
 
 .claimed-footer {
@@ -1358,7 +1358,7 @@ html[dir="rtl"] .game-hide {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  margin-top: 10px;
+  margin-block-start: 10px;
 }
 
 .chip-total {
@@ -1410,7 +1410,7 @@ html[dir="rtl"] .game-hide {
 
 .pending-redemption-info {
   flex: 1 1 8em;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 /* The game's title is shortened before the store after it is. */

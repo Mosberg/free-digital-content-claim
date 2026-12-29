@@ -98,8 +98,8 @@ The extension uses your existing browser sessions and clicks the same claim butt
 Built with [WXT](https://wxt.dev/), React, and TypeScript. A single codebase outputs both Chrome (MV3) and Firefox (MV2) builds. Requires **Node.js 20+**.
 
 ```bash
-git clone [https://github.com/spin311/epic-free-games-claim.git](https://github.com/spin311/epic-free-games-claim.git)
-cd epic-free-games-claim/wxt-dev-wxt
+git clone https://github.com/Mosberg/free-digital-content-claim.git
+cd free-digital-content-claim/wxt-dev-wxt
 npm install
 
 npm run dev              # Chrome (hot reload)
@@ -116,7 +116,3 @@ npm run zip              # Package store zip (use zip:firefox for Firefox)
 
 - **Chrome:** Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/chrome-mv3`.
 - **Firefox:** Open `about:debugging`, select **This Firefox**, click **Load Temporary Add-on**, and select `dist/firefox-mv2/manifest.json`.
-
-```
-
-```
