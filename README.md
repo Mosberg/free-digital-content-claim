@@ -1,10 +1,12 @@
 # Free Digital Content Claimer
 
-![Free Digital Content Claimer claims free games from Epic Games, Steam, GOG, Prime Gaming and IndieGala](docs/readme/banner.png)
+![Free Digital Content Claimer: free games, claimed on your schedule](docs/readme/banner.png)
 
 A browser extension that automatically checks stores on a schedule and claims free games for the accounts you're signed in to. Supports **Epic Games Store**, **Steam**, **GOG**, **IndieGala**, and **Prime Gaming**.
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/free-game-claimer-for-ste/mndghaafpgiinfecbbbcppppiblmjepk?utm_source=epic-free-games-claim-readme) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/free-game-claime-steam-epic/?utm_source=epic-free-games-claim-readme) · [Browse free games and digital content (no extension needed)](https://mosberg.github.io/free-digital-content/)
+**Created and maintained by [Mosberg](https://github.com/Mosberg).** Free games, claimed on your schedule. See the [brand guidelines](docs/brand-guidelines.md).
+
+[Chrome Web Store](https://chromewebstore.google.com/detail/free-game-claimer-for-ste/mndghaafpgiinfecbbbcppppiblmjepk?utm_source=free-digital-content-claimer-readme) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/free-game-claime-steam-epic/?utm_source=free-digital-content-claimer-readme) · [Browse Free Digital Content](https://mosberg.github.io/free-digital-content/)
 
 > **Mobile support:** Works on **Android** via Firefox for Android (v4.2.0+, install from the Firefox Add-ons link above). Chrome on Android and iOS are not supported.
 

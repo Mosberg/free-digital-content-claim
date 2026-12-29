@@ -1,6 +1,7 @@
 {
   "extName": {
-    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime"
+    "message": "Free Digital Content Claimer",
+    "description": "Product name in browser extension lists and store pages; keep this exact English name."
   },
   "extDescription": {
     "message": "Claim game gratis otomatis dari Epic Games Store, Steam, GOG, IndieGala, dan Prime Gaming. Cukup tetap login."

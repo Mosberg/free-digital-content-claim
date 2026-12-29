@@ -1,7 +1,7 @@
 // A banner, and a tab-title mark when given one, while a captcha waits. Both go when the captcha does or
 // the claim gives up waiting: the title is never left changed.
 
-export const CAPTCHA_NOTICE_ID = "free-game-claimer-captcha-notice";
+export const CAPTCHA_NOTICE_ID = "free-digital-content-claimer-captcha-notice";
 
 // Above any layer a page uses; the captcha itself sits mid-page.
 const TOP_LAYER = "2147483647";

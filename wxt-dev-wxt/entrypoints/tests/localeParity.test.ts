@@ -11,6 +11,7 @@ const DEFAULT_LOCALE = 'en';
 const MAX_NAME_LENGTH = 45;
 const MAX_DESCRIPTION_LENGTH = 132;
 const MAX_BADGE_LENGTH = 4;
+const PRODUCT_NAME = 'Free Digital Content Claimer';
 const EM_DASH = '\u2014';
 const KEY_PATTERN = /^[A-Za-z0-9_]+$/;
 const NAMED_PLACEHOLDER = /\$([A-Za-z0-9_@]+)\$/g;
@@ -119,6 +120,11 @@ describe.each(locales)('_locales/%s/messages.json', (locale) => {
 
   it(`keeps extName within ${MAX_NAME_LENGTH} characters`, () => {
     expect(catalog.extName?.message.length).toBeLessThanOrEqual(MAX_NAME_LENGTH);
+  });
+
+  it('uses the exact product name in the extension list and toolbar', () => {
+    expect(catalog.extName?.message).toBe(PRODUCT_NAME);
+    expect(catalog.extActionTitle?.message).toBe(PRODUCT_NAME);
   });
 
   it(`keeps extDescription within ${MAX_DESCRIPTION_LENGTH} characters`, () => {

@@ -1,6 +1,7 @@
 {
   "extName": {
-    "message": "Free Digital Content Claimer: game miễn phí Epic, Steam"
+    "message": "Free Digital Content Claimer",
+    "description": "Product name in browser extension lists and store pages; keep this exact English name."
   },
   "extDescription": {
     "message": "Tự động nhận game miễn phí từ Epic Games Store, Steam, GOG, IndieGala và Prime Gaming. Chỉ cần luôn đăng nhập."

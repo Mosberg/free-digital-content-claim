@@ -309,15 +309,15 @@ describe('sponsor persistence', () => {
       getMessage.mockRestore();
     }
 
-    expect(openedUrl).toBe('https://svitspindler.com/donate?src=epic-free-games-claim-milestone&lang=es-419#how-to-donate');
+    expect(openedUrl).toBe('https://svitspindler.com/donate?src=free-digital-content-claimer-milestone&lang=es-419#how-to-donate');
   });
 
   it('sends the milestone card to the ways to donate, tagged with its place', () => {
-    expect(SPONSOR_MILESTONE_URL).toBe('https://svitspindler.com/donate?src=epic-free-games-claim-milestone#how-to-donate');
+    expect(SPONSOR_MILESTONE_URL).toBe('https://svitspindler.com/donate?src=free-digital-content-claimer-milestone#how-to-donate');
   });
 
   it("sends What's new to the same place under its own tag", () => {
-    expect(WHATS_NEW_DONATE_URL).toBe('https://svitspindler.com/donate?src=epic-free-games-claim-whats-new#how-to-donate');
+    expect(WHATS_NEW_DONATE_URL).toBe('https://svitspindler.com/donate?src=free-digital-content-claimer-whats-new#how-to-donate');
   });
 
   it('records when the review prompt was answered', async () => {

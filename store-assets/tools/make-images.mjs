@@ -12,6 +12,7 @@ const REPO_DIR = path.join(ASSETS_DIR, "..");
 const CHROME_DIR = path.join(ASSETS_DIR, "chrome");
 const I18N = JSON.parse(fs.readFileSync(path.join(ASSETS_DIR, "source", "i18n", "locales.json"), "utf8"));
 const EXTENSION_ICON = path.join(REPO_DIR, "wxt-dev-wxt", "public", "icon", "128.png");
+const PYTHON = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
 // The README shows the marquee as its banner and screenshots 2 to 5.
 const README_IMAGES = {
     "promo-marquee-1400x560.png": "banner.png",
@@ -23,7 +24,12 @@ const README_IMAGES = {
 
 function run(command, args, env = {}) {
     console.log(`\n> ${[command, ...args].join(" ")}`);
-    execFileSync(command, args, { stdio: "inherit", env: { ...process.env, ...env } });
+    const windowsNpm = command === "npm" && process.platform === "win32";
+    execFileSync(
+        windowsNpm ? process.env.ComSpec || "cmd.exe" : command,
+        windowsNpm ? ["/d", "/s", "/c", `npm ${args.join(" ")}`] : args,
+        { stdio: "inherit", env: { ...process.env, ...env } },
+    );
 }
 
 // "es_419" is a copy of "es" (locales.json "copies"): asking for it renders es.
@@ -55,7 +61,7 @@ function main() {
     if (withEnglish) {
         run("npm", ["run", "build:firefox"]);
         run("node", ["../store-assets/tools/capture.mjs"]);
-        run("python3", ["../store-assets/tools/capture_firefox.py"], { MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: "1" });
+        run(PYTHON, ["../store-assets/tools/capture_firefox.py"], { MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: "1" });
         run("node", ["../store-assets/tools/render.mjs"]);
         copyReadmeImages();
         fs.copyFileSync(EXTENSION_ICON, path.join(CHROME_DIR, "store-icon-128.png"));

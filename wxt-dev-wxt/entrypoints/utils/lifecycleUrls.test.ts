@@ -12,7 +12,7 @@ describe("buildUninstallUrl", () => {
         installed: "2026-12-04",
       }),
     ).toBe(
-      "https://svitspindler.com/uninstall?extension=Free+Game+Claimer&v=4.1.0&browser=chrome&lang=zh-CN&installed=2026-12-04",
+      "https://svitspindler.com/uninstall?extension=Free+Digital+Content+Claimer&v=4.1.0&browser=chrome&lang=zh-CN&installed=2026-12-04",
     );
   });
 
@@ -37,7 +37,7 @@ describe("buildUninstallUrl", () => {
         installed: "2026-12-04",
       }),
     ).toBe(
-      "https://svitspindler.com/uninstall?extension=Free+Game+Claimer&v=4.1.0&browser=firefox",
+      "https://svitspindler.com/uninstall?extension=Free+Digital+Content+Claimer&v=4.1.0&browser=firefox",
     );
   });
 });

@@ -1,4 +1,4 @@
-# 🎮 The Ultimate Directory of Free Games, Game Bundles, Assets & Digital Content
+# Free Digital Content - Research Directory for Games, Assets & Digital Content
 
 > **Free Digital Content Claimer integration note:** This directory is research input for the browser extension.
 > It is not a list of implemented providers. Review [`TODO.md`](TODO.md) and [`PLAN.md`](PLAN.md) for the
@@ -8,6 +8,8 @@
 > Browse the [interactive Free Digital Content directory](https://mosberg.github.io/free-digital-content/)
 > for the public-facing catalog. Its third-party listings are read-only and separate from the extension's
 > supported claim flows.
+
+**Compiled and maintained by [Mosberg](https://github.com/Mosberg); source listings remain attributed to their providers.**
 
 **Research date:** December 29, 2026
 
@@ -250,7 +252,7 @@ These sources extend beyond game\-specific assets.
 
 # 11\. Recommended Sources by Project Type
 
-For your development interests, Mosberg, I would prioritize these combinations.
+For game-development projects, these source combinations are a useful starting point.
 
 | Project                         | Recommended sources                                     |
 | ------------------------------- | ------------------------------------------------------- |

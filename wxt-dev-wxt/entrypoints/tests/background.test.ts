@@ -139,7 +139,7 @@ describe('handleInstall', () => {
 
   describe('uninstall address', () => {
     const uninstallUrl = (installed?: string) =>
-      'https://svitspindler.com/uninstall?extension=Free+Game+Claimer&v=4.1.0&browser=chrome&lang=en-US' +
+      'https://svitspindler.com/uninstall?extension=Free+Digital+Content+Claimer&v=4.1.0&browser=chrome&lang=en-US' +
       (installed ? `&installed=${installed}` : '');
 
     beforeEach(() => {

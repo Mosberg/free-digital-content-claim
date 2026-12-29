@@ -19,7 +19,7 @@ The README's images (`docs/readme/`) are copies of the marquee and screenshots 2
 
 Every screenshot is one step of what the extension does, in the same frame:
 
-- a flat purple background (`--canvas` in `source/store.css`), one headline and one line
+- a flat Midnight background (`--canvas` in `source/store.css`), one headline and one line
   on the left, no labels, arrows, badges or mock page content;
 - the real popup on the right, captured from the built extension, at `UI_SCALE` (1.55):
   big enough to read in the store's gallery;
@@ -46,14 +46,15 @@ One command, from `wxt-dev-wxt/`:
 npm run store-images              # everything: English (Chrome, Firefox, README, store icon) and every language
 npm run store-images -- pl it     # only those languages (es_419 renders es)
 npm run store-images -- en        # only the English set
+npm run brand-assets -- "<path to the Free Digital Content checkout>"  # logos, icons, and web assets
 ```
 
 It builds the extension, captures the popup in each view and renders the images
 (`tools/make-images.mjs` runs the steps below). Once per machine:
 
 - `npx playwright install chromium` (Playwright comes from `wxt-dev-wxt/node_modules`);
-- `pip install pillow selenium` (Selenium Manager fetches geckodriver), and Firefox in
-  /Applications, for the Firefox captures.
+- `python -m pip install pillow selenium` (Selenium Manager fetches geckodriver), plus
+  Firefox on `PATH` or a `FIREFOX_BINARY` path, for Firefox captures.
 
 The committed images were made with Chrome for Testing 156; a newer or older Chromium
 can shift anti-aliasing slightly. Look at every image before uploading.

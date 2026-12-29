@@ -18,7 +18,7 @@ import {
 
 // ?src tells the donate page which place the visitor came from.
 const DONATE_URL =
-  "https://svitspindler.com/donate?src=epic-free-games-claim-popup#how-to-donate";
+  "https://svitspindler.com/donate?src=free-digital-content-claimer-popup#how-to-donate";
 
 const WAIT_TICK_MS = 1000;
 

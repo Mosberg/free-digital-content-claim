@@ -9,8 +9,10 @@ The add-on is installed from a copy without its background (nothing is checked o
 claimed) and with its optional hosts granted, as a user who turned every store on.
 """
 import json
+import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -22,9 +24,27 @@ from selenium.webdriver.common.by import By
 TOOLS = Path(__file__).resolve().parent
 OUT_DIR = TOOLS.parent / "raw-ui" / "firefox"
 DIST_DIR = Path("dist/firefox-mv2").resolve()
-FIREFOX = "/Applications/Firefox.app/Contents/MacOS/firefox"
 SCALE = 2
 POPUP_MAX_HEIGHT = 600
+
+
+def firefox_binary() -> str:
+    configured = os.environ.get("FIREFOX_BINARY")
+    if configured and Path(configured).is_file():
+        return configured
+    on_path = shutil.which("firefox") or shutil.which("firefox.exe")
+    if on_path:
+        return on_path
+    if os.name == "nt":
+        local = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
+        candidates = list((local / "ms-playwright").glob("firefox-*/firefox/firefox.exe"))
+        if candidates:
+            return str(max(candidates, key=lambda candidate: candidate.stat().st_mtime))
+    if sys.platform == "darwin":
+        macos = Path("/Applications/Firefox.app/Contents/MacOS/firefox")
+        if macos.is_file():
+            return str(macos)
+    raise FileNotFoundError("Install Firefox, add it to PATH, or set FIREFOX_BINARY.")
 
 SEED = """
 const [data, done] = arguments;
@@ -106,7 +126,7 @@ def main() -> None:
     ext_dir, addon_id = prepare_extension(work_dir)
 
     options = webdriver.FirefoxOptions()
-    options.binary_location = FIREFOX
+    options.binary_location = firefox_binary()
     options.add_argument("-headless")
     options.set_preference("layout.css.devPixelsPerPx", str(SCALE))
     options.set_preference("intl.accept_languages", "en-US")

@@ -1,7 +1,7 @@
 {
   "extName": {
-    "message": "Free Digital Content Claimer: Epic, Steam, GOG, Prime",
-    "description": "Extension name in the browser's extension list and on the store pages. At most 45 characters (addons.mozilla.org limit). Keep \"Free Digital Content Claimer\" and the store names in English."
+    "message": "Free Digital Content Claimer",
+    "description": "Product name in browser extension lists and store pages; keep this exact English name."
   },
   "extDescription": {
     "message": "Automatically claim free games from Epic Games Store, Steam, GOG, IndieGala and Prime Gaming. Just stay signed in.",

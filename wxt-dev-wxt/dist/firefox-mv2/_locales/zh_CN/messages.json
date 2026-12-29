@@ -1,6 +1,7 @@
 {
   "extName": {
-    "message": "Free Digital Content Claimer：自动领取 Epic、Steam、GOG 免费游戏"
+    "message": "Free Digital Content Claimer",
+    "description": "Product name in browser extension lists and store pages; keep this exact English name."
   },
   "extDescription": {
     "message": "自动领取 Epic Games Store、Steam、GOG、IndieGala 和 Prime Gaming 的免费游戏。保持登录即可。"

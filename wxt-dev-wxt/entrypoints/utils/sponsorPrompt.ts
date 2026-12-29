@@ -33,9 +33,9 @@ export const REVIEW_PROMPT_SHOWN_MS = 30 * DAY_MS;
 export const PROMPT_IGNORED_AFTER_MS = 3 * DAY_MS;
 // The page's section with the ways to donate: its introduction comes first otherwise.
 export const SPONSOR_MILESTONE_URL =
-    "https://svitspindler.com/donate?src=epic-free-games-claim-milestone#how-to-donate";
+    "https://svitspindler.com/donate?src=free-digital-content-claimer-milestone#how-to-donate";
 export const WHATS_NEW_DONATE_URL =
-    "https://svitspindler.com/donate?src=epic-free-games-claim-whats-new#how-to-donate";
+    "https://svitspindler.com/donate?src=free-digital-content-claimer-whats-new#how-to-donate";
 
 export interface PromptState {
     claimedCount: number;

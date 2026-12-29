@@ -1,6 +1,7 @@
 {
-  "name": "free-game-claimer-for-steam-epic",
-  "description": "Automatically claim free games from Epic Games Store, Steam, GOG, IndieGala and Prime Gaming. Just stay signed in.",
+  "name": "free-digital-content-claimer",
+  "description": "Free Digital Content Claimer automatically claims eligible free games from Epic Games Store, Steam, GOG, IndieGala, and Prime Gaming.",
+  "author": "Mosberg",
   "license": "MIT",
   "private": false,
   "version": "4.4.1",
@@ -24,6 +25,7 @@
     "live-claim": "node release/liveClaim.mjs",
     "unattended-claim": "node release/unattendedClaim.mjs",
     "store-images": "node ../store-assets/tools/make-images.mjs",
+    "brand-assets": "node tools/render-brand-assets.mjs",
     "postinstall": "wxt prepare"
   },
   "dependencies": {

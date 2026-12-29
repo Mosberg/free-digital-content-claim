@@ -13,6 +13,7 @@ import os from "node:os";
 import path from "node:path";
 
 const { chromium } = createRequire(path.resolve("package.json"))("playwright");
+const PYTHON = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
 const ROOT = path.join(import.meta.dirname, "..");
 const SOURCE_DIR = path.join(ROOT, "source");
 const pages = fs.readdirSync(SOURCE_DIR).filter((file) => file.endsWith(".html")).sort();
@@ -33,7 +34,7 @@ try {
         for (const file of files) await renderPage(file, browserName, tmpDir);
         const outDir = path.join(ROOT, browserName);
         fs.mkdirSync(outDir, { recursive: true });
-        execFileSync("python3", ["-I", path.join(import.meta.dirname, "finalize.py"), tmpDir, outDir], { stdio: "inherit" });
+        execFileSync(PYTHON, ["-I", path.join(import.meta.dirname, "finalize.py"), tmpDir, outDir], { stdio: "inherit" });
         fs.rmSync(tmpDir, { recursive: true, force: true });
     }
 } finally {
@@ -65,7 +66,7 @@ async function renderLocales(names) {
         const outDir = path.join(ROOT, "chrome", name);
         fs.rmSync(outDir, { recursive: true, force: true });
         fs.mkdirSync(outDir, { recursive: true });
-        execFileSync("python3", ["-I", path.join(import.meta.dirname, "finalize.py"), tmpDir, outDir], { stdio: "inherit" });
+        execFileSync(PYTHON, ["-I", path.join(import.meta.dirname, "finalize.py"), tmpDir, outDir], { stdio: "inherit" });
         fs.rmSync(tmpDir, { recursive: true, force: true });
         for (const [copy, from] of Object.entries(I18N.copies ?? {})) {
             if (from !== name) continue;

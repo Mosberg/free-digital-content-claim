@@ -100,7 +100,7 @@ function reportTitle(context: ReportContext): string {
     return `[${context.platform}] ${PROBLEM_TITLES[context.problem]}`;
 }
 
-// Firefox: FGC declares to Mozilla that it collects no data, so nothing goes into the address. The
+// Firefox declares that the extension collects no data, so nothing goes into the address. The
 // Diagnostics field opens empty and required, since a prefilled paste note was submitted unchanged.
 export function pasteReportUrl(): string {
     const url = new URL(NEW_ISSUE_URL);

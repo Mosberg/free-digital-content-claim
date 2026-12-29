@@ -9,7 +9,7 @@
 // The run fails if chrome.i18n.getUILanguage() doesn't report the language asked for.
 // The extension is loaded from a copy without its background (nothing is checked or
 // claimed) and with its optional hosts granted, as a user who turned every store on.
-import { createHash } from "node:crypto";
+import { createHash, generateKeyPairSync } from "node:crypto";
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import os from "node:os";
@@ -59,9 +59,14 @@ function localeLaunchOptions() {
     };
 }
 
-// An unpacked extension's id: sha256 of its absolute path, hex digits mapped to a-p.
-function unpackedId(dir) {
-    return [...createHash("sha256").update(fs.realpathSync(dir)).digest("hex").slice(0, 32)]
+// A test-only public key gives the temporary extension a stable ID on Windows too.
+function capturePublicKey() {
+    const { publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+    return publicKey.export({ type: "spki", format: "der" }).toString("base64");
+}
+
+function extensionId(publicKey) {
+    return [...createHash("sha256").update(Buffer.from(publicKey, "base64")).digest("hex").slice(0, 32)]
         .map((c) => String.fromCharCode(97 + parseInt(c, 16))).join("");
 }
 
@@ -76,12 +81,13 @@ function prepareExtension(workDir) {
     // In Chrome the content script removed above is what grants Epic's store, which "100%-off sales" needs.
     manifest.host_permissions = [...manifest.host_permissions, "https://store.epicgames.com/*", ...optional.filter((o) => !o.includes("luna.amazon.") || o === "https://luna.amazon.com/*")];
     delete manifest.optional_host_permissions;
+    manifest.key = capturePublicKey();
     fs.writeFileSync(manifestPath, JSON.stringify(manifest));
-    return extDir;
+    return { extDir, id: extensionId(manifest.key) };
 }
 
 const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "fgc-capture-"));
-const extDir = prepareExtension(workDir);
+const { extDir, id } = prepareExtension(workDir);
 // A localized run sets no Playwright locale: the page's Intl and navigator.language
 // then come from Chrome's own UI language, as for a user.
 const { args: localeArgs, ...launchOptions } = localeLaunchOptions();
@@ -101,7 +107,7 @@ try {
     // A localized macOS run also opens Chrome's start page (see the wrapper).
     for (const other of context.pages()) if (other !== page) await other.close();
     page.on("pageerror", (e) => errors.push(String(e)));
-    const popupUrl = `chrome-extension://${unpackedId(extDir)}/popup.html`;
+    const popupUrl = `chrome-extension://${id}/popup.html`;
     await page.goto(popupUrl);
     if (LOCALE_TAG) {
         const uiLanguage = await page.evaluate(() => chrome.i18n.getUILanguage());

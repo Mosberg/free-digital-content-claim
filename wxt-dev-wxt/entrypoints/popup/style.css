@@ -12,10 +12,10 @@
   --text: #ececec;
   --muted: #a4a6ab;
   --faint: #96989e;
-  --brand: #60ea67;
-  --brand-hover: #7ef084;
-  --brand-line: rgba(96, 234, 103, 0.4);
-  --on-brand: #0d2a10;
+  --brand: #ffd43b;
+  --brand-hover: #ffe26a;
+  --brand-line: rgba(255, 212, 59, 0.42);
+  --on-brand: #171a3a;
   --warn: #f0ad4e;
   --danger: #ef6b65;
   /* Contrast (WCAG AA, 4.5:1): white on --sponsor 5.1, --sponsor-text on

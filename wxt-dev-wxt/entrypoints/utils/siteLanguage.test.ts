@@ -53,8 +53,8 @@ describe('withSiteLanguage', () => {
   it('keeps the source tag and puts the language after it', () => {
     useCatalogLocale('pt_BR');
 
-    expect(withSiteLanguage('https://svitspindler.com/donate?src=epic-free-games-claim-popup', false)).toBe(
-      'https://svitspindler.com/donate?src=epic-free-games-claim-popup&lang=pt-BR',
+    expect(withSiteLanguage('https://svitspindler.com/donate?src=free-digital-content-claimer-popup', false)).toBe(
+      'https://svitspindler.com/donate?src=free-digital-content-claimer-popup&lang=pt-BR',
     );
   });
 

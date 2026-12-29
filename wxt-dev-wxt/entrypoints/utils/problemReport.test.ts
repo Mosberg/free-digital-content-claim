@@ -166,7 +166,7 @@ describe('buildReportUrl', () => {
   });
 });
 
-// Firefox: FGC declares to Mozilla that it collects no data, so nothing from
+// Firefox declares that the extension collects no data, so nothing from
 // the browser goes into the form's address; the details go to the clipboard.
 describe('pasteReportUrl', () => {
   it('opens the form with only the template, leaving Diagnostics empty', () => {
